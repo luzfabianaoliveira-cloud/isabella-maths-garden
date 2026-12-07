@@ -227,7 +227,7 @@ const voLoad=()=>{if(voBuf||voLoading||!VO_B64)return;voLoading=true;try{ac=ac||
 const voPlan=t=>{const out=[];for(const s of sents(t)){const w=s.split(' ');let i=0;while(i<w.length){let hit=0;for(let n=Math.min(12,w.length-i);n>0;n--){const k=w.slice(i,i+n).join(' ');if(VO[k]){out.push(VO[k]);i+=n;hit=1;break}}if(!hit)return null}out.push(null)}return out};
 const voStop=()=>{voSrc.forEach(x=>{try{x.stop()}catch(e){}});voSrc=[]};
 const say=t=>{if(!S.voice)return;voStop();if(hasTTS)try{speechSynthesis.cancel()}catch(e){}
-  if(VO&&VO_B64){voLoad();const plan=voPlan(t);if(plan&&voBuf){try{if(ac.state==='suspended')ac.resume();let at=ac.currentTime+.05;for(const c of plan){if(!c){at+=.28;continue}const src=ac.createBufferSource();src.buffer=voBuf;src.connect(ac.destination);src.start(at,c[0],c[1]);voSrc.push(src);at+=c[1]+.04}return}catch(e){}}}
+  if(VO&&VO_B64){voLoad();const plan=voPlan(t);if(plan&&voBuf){try{if(ac.state==='suspended')ac.resume();let at=ac.currentTime+.05;for(const c of plan){if(!c){at+=.28;continue}const src=ac.createBufferSource();src.buffer=voBuf;src.connect(ac.destination);src.start(at,c[0],c[1]);voSrc.push(src);at+=c[1]+.04}window.__voEnd=performance.now()+(at-ac.currentTime)*1000;return}catch(e){}}}
   ttsSay(t)};
 let ac;
 const tone=(f,d,t=0,type='sine')=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const n=ac.currentTime+t,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.2,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.05)}catch(e){}};
@@ -379,7 +379,7 @@ const finish=()=>{
   $('#dTitle').textContent=st===3?`Perfect, ${n}!`:st===2?`Well done, ${n}!`:`Good try, ${n}!`;
   $('#dStars').innerHTML=[1,2,3].map(i=>(i<=st?STAR:GREY).replace('<svg',`<svg style="animation-delay:${i*.3}s"`)).join('');
   const m=up?`Level up! Now you are on level ${p.lv}.`:st===1?'Let’s practise again. You can do it!':p.lv===3?'You are a top level star!':'Keep going!';
-  $('#dMsg').textContent=m;show('done');yay();confetti();
+  $('#dMsg').textContent=m;show('done');yay();confetti();setTimeout(()=>window.KidReward&&KidReward.done(),60);
   say(`${$('#dTitle').textContent} You got ${st} ${st===1?'star':'stars'}. ${m}`);
 };
 
@@ -453,5 +453,73 @@ $('#nm').addEventListener('input',e=>{S.name=e.target.value.trim().slice(0,20)||
 renderHome();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+</script>
+<script>window.KR_CFG={name:'Isabella',key:'isabella-reward',color:'#ff4fa3',minutes:30,bottom:'12px',doneDelay:400,soundOn:()=>{try{const d=JSON.parse(localStorage.getItem('isabella-maths-garden-v1')||'{}');return d.voice!==false}catch(e){return true}}};</script>
+<!--KID-REWARD-->
+<style>
+.kr-pill{position:fixed;left:12px;bottom:var(--kr-bottom,12px);z-index:70;background:#fff;color:#2b1d33;border-radius:99px;padding:6px 14px 6px 10px;font:800 16px/1.2 system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.15);display:flex;align-items:center;gap:8px;border:0;cursor:pointer}
+.kr-pill .kr-ring{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--kr-c) calc(var(--kr-p)*1%),#eee 0);display:grid;place-items:center}
+.kr-pill .kr-ring i{width:18px;height:18px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+.kr-ov{position:fixed;inset:0;z-index:200;background:rgba(30,10,40,.55);display:grid;place-items:center;padding:16px;animation:krIn .25s ease}
+.kr-card{background:#fff;color:#2b1d33;border-radius:28px;max-width:440px;width:100%;padding:24px 20px;text-align:center;font-family:system-ui,sans-serif;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.kr-card h2{margin:6px 0 8px;font-size:28px;line-height:1.15;color:var(--kr-c)}
+.kr-card p{margin:6px 0;font-size:19px;font-weight:700}
+.kr-card .kr-pt{font-size:15px;font-weight:600;font-style:italic;opacity:.75}
+.kr-big{font-size:64px;line-height:1;animation:krPop .6s ease}
+.kr-opts{display:flex;gap:12px;margin-top:14px}
+.kr-opt{flex:1;border:0;border-radius:22px;padding:16px 8px;font:800 20px/1.2 system-ui,sans-serif;background:#fff6d6;color:#2b1d33;box-shadow:0 6px 0 #e3c55a;cursor:pointer}
+.kr-opt span{display:block;font-size:52px;margin-bottom:6px}
+.kr-ok{margin-top:16px;border:0;border-radius:18px;padding:14px 28px;font:800 20px system-ui,sans-serif;background:var(--kr-c);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer}
+.kr-ban{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:190;width:min(94vw,520px);background:#fff;color:#2b1d33;border:4px solid var(--kr-c);border-radius:24px;padding:12px 16px;display:flex;gap:12px;align-items:center;font-family:system-ui,sans-serif;box-shadow:0 8px 0 rgba(0,0,0,.15);animation:krDrop .4s ease;cursor:pointer}
+.kr-ban b{display:block;font-size:19px;line-height:1.2;color:var(--kr-c)}.kr-ban small{display:block;font-size:14px;font-style:italic;opacity:.75;margin-top:2px}
+.kr-ban .kr-h{font-size:40px;flex:none}
+.kr-cf{position:fixed;top:-20px;width:12px;height:16px;z-index:210;border-radius:3px;animation:krFall linear forwards}
+@keyframes krIn{from{opacity:0}}@keyframes krPop{0%{transform:scale(.3)}70%{transform:scale(1.15)}}
+@keyframes krDrop{from{transform:translate(-50%,-140%)}}
+@keyframes krFall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<script>
+(function(){
+const C=window.KR_CFG||{};const NAME=C.name||'',COL=C.color||'#ff4fa3',GOAL=(C.minutes||30)*60,KEY=C.key||'kid-reward';
+document.documentElement.style.setProperty('--kr-c',COL);if(C.bottom)document.documentElement.style.setProperty('--kr-bottom',C.bottom);
+const soundOn=()=>{try{return C.soundOn?C.soundOn():true}catch(e){return true}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let T={day:today(),sec:0,prize:null,log:[]};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object')T=Object.assign(T,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
+const roll=()=>{const t=today();if(T.day!==t){T.day=t;T.sec=0;T.prize=null;save()}};
+const PRIZES={money:{ic:'💰',en:'5 dirhams',pt:'5 dirhams'},trip:{ic:'🎁',en:'a mystery outing',pt:'um passeio misterioso'}};
+/* audio */
+let ac;const tone=(f,t,d,type='triangle',v=.18)=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const n=ac.currentTime+t,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.05)}catch(e){}};
+const fanfare=()=>{if(!soundOn())return;[[523,0],[659,.12],[784,.24],[1047,.36],[784,.6],[1047,.72],[1319,.9]].forEach(([f,t])=>{tone(f,t,.5);tone(f/2,t,.4,'sine',.08)});[0,.36,.72,.9].forEach(t=>tone(90,t,.25,'sine',.3))};
+const hasTTS='speechSynthesis' in window;
+const talk=(t,wait)=>{if(!soundOn()||!hasTTS)return;const go=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));const pv=v.find(x=>/en.GB/i.test(x.lang))||v[0];if(pv){u.voice=pv;u.lang=pv.lang}u.rate=.9;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}};
+  const end=window.__voEnd||0,now=performance.now();if(end>now){setTimeout(go,end-now+250);return}setTimeout(go,wait||0)};
+const confetti=()=>{const cs=[COL,'#ffc800','#58cc02','#2979ff','#ff9800','#ff4b4b'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='kr-cf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.animationDuration=(1.8+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}};
+const PROUD_EN=`Congratulations, ${NAME}! Mummy and Daddy are so proud of you!`,PROUD_PT=`Parabéns, ${NAME}! Mamãe e papai estão orgulhosos de você!`;
+/* pill */
+const pill=document.createElement('button');pill.className='kr-pill';pill.setAttribute('aria-label','Learning time today');
+const paint=()=>{roll();const m=Math.min(Math.floor(T.sec/60),GOAL/60),p=Math.min(100,T.sec/GOAL*100);pill.style.setProperty('--kr-p',p.toFixed(1));pill.innerHTML=T.prize?`<span class="kr-ring" style="--kr-p:100"><i>🏆</i></span>${PRIZES[T.prize].ic} Prize!`:`<span class="kr-ring"><i>⏱</i></span>${m} / ${GOAL/60} min`};
+pill.onclick=()=>{T.prize?showPrize(false):showInfo()};
+/* overlays */
+const ov=html=>{const o=document.createElement('div');o.className='kr-ov';o.innerHTML='<div class="kr-card">'+html+'</div>';document.body.appendChild(o);return o};
+const showInfo=()=>{const left=Math.max(0,Math.ceil((GOAL-T.sec)/60));const o=ov(`<div class="kr-big">⏱</div><h2>${left} more ${left===1?'minute':'minutes'}!</h2><p>Learn for ${GOAL/60} minutes today to win a prize at the end of the day: 💰 5 dirhams or 🎁 a mystery outing!</p><p class="kr-pt">Faltam ${left} min para ganhar o prêmio do fim do dia.</p><button class="kr-ok">OK</button>`);o.querySelector('.kr-ok').onclick=()=>o.remove();talk(`${left} more ${left===1?'minute':'minutes'} to win a prize!`)};
+let choosing=false;
+const showChoice=()=>{if(choosing)return;choosing=true;fanfare();confetti();
+  const o=ov(`<div class="kr-big">🎉</div><h2>${GOAL/60} minutes of learning!</h2><p>${PROUD_EN}</p><p class="kr-pt">${PROUD_PT}</p><p style="margin-top:14px">You will get a prize at the end of the day! Choose:</p><div class="kr-opts"><button class="kr-opt" data-p="money"><span>💰</span>5 dirhams</button><button class="kr-opt" data-p="trip"><span>🎁</span>Mystery outing</button></div>`);
+  o.querySelectorAll('.kr-opt').forEach(b=>b.onclick=()=>{T.prize=b.dataset.p;T.log=(T.log||[]).concat([{d:T.day,p:T.prize}]).slice(-60);save();paint();o.remove();choosing=false;showPrize(true)});
+  if(hasTTS)try{speechSynthesis.cancel()}catch(e){}window.__voEnd=0;talk(`Congratulations, ${NAME}! You learned for ${GOAL/60} minutes today! Mummy and Daddy are so proud of you! You will get a prize at the end of the day. Choose 5 dirhams, or a mystery outing!`,700)};
+const showPrize=fresh=>{const P=PRIZES[T.prize];if(fresh){fanfare();confetti()}
+  const o=ov(`<div class="kr-big">${P.ic}</div><h2>You won ${P.en}!</h2><p>You will get it at the end of the day. Show this to Mummy or Daddy!</p><p class="kr-pt">Mostre para a mamãe ou o papai: ${NAME} ganhou ${P.pt}, entregue no fim do dia (${T.day.split('-').reverse().join('/')}).</p><button class="kr-ok">Yay! 🎉</button>`);
+  o.querySelector('.kr-ok').onclick=()=>o.remove();if(fresh)talk(`Yay! You won ${P.en}! You will get it at the end of the day.`,300)};
+/* active-time counter: counts only while the app is on screen and used in the last 90 s */
+let lastAct=0;['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+let n=0;setInterval(()=>{roll();if(document.visibilityState==='visible'&&Date.now()-lastAct<90000&&!choosing){T.sec++;if(++n%10===0)save();if(T.sec%60===0||T.sec===GOAL)paint();if(T.sec>=GOAL&&!T.prize){save();showChoice()}}},1000);
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')save()});
+/* activity finished */
+window.KidReward={done(){const b=document.createElement('div');b.className='kr-ban';b.innerHTML=`<span class="kr-h">💖</span><div><b>${PROUD_EN}</b><small>${PROUD_PT}</small></div>`;document.body.appendChild(b);const rm=()=>b.remove();b.onclick=rm;setTimeout(rm,7000);talk(PROUD_EN,C.doneDelay||900)},state:()=>T};
+const init=()=>{document.body.appendChild(pill);paint();if(T.sec>=GOAL&&!T.prize)showChoice()};
+document.readyState==='loading'?addEventListener('DOMContentLoaded',init):init();
+})();
 </script>
 </body></html>
