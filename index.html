@@ -227,6 +227,7 @@ details.par[open]{box-shadow:var(--e2)}
 .chip.arb{font-size:24px;line-height:1}
 
 .insh{margin:16px 0 4px;font-size:19px}.insl{margin:10px 0 2px}.ins{margin:2px 0 4px;padding-left:22px;font-size:15px}.ins li{margin:2px 0}
+.ab.arb{flex-direction:column;display:inline-flex;align-items:center;justify-content:center}.ab .tl{display:block;font-family:"Baloo 2",sans-serif;direction:ltr;font-size:clamp(18px,3.6vw,24px);line-height:1;margin-top:-4px;font-weight:800;color:#5a3d00}.artr{font-size:clamp(20px,4vw,26px);direction:ltr}.artr b{color:var(--coral)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="apple" viewBox="0 0 40 40"><path d="M20 12c-4-4-15-3-15 9 0 9 7 16 11 16 2 0 3-1 4-1s2 1 4 1c4 0 11-7 11-16 0-12-11-13-15-9z" fill="#e8413a"/><path d="M12 18c0-3 2-5 4-5" stroke="#ff9d8f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M20 12c0-4 1-7 3-8" stroke="#7a4a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22 8c3-4 9-4 10-2-3 3-7 3-10 2z" fill="#3fbf5f"/></symbol>
@@ -511,6 +512,13 @@ const HK=['َ','ِ','ُ'],HK_T=['Fatha is a line on top. It says “a”.','Kasr
  HK_S=['Fatha, a line on top, makes an ah sound.','Kasra, a line under the letter, makes an ee sound.','Damma, a little curl on top, makes an oo sound.'];
 const hkOf=s=>HK.findIndex(h=>s.includes(h));
 const AR_W=[['تُفَّاحَة','🍎'],['حِصَان','🐴'],['شَمْس','☀️'],['فِيل','🐘'],['مَوْز','🍌'],['وَرْدَة','🌹'],['خَرُوف','🐑'],['قَلَم','✏️'],['كِتَاب','📖'],['كَلْب','🐶'],['عِنَب','🍇'],['دُبّ','🐻'],['قَمَر','🌙'],['جَمَل','🐪'],['أَسَد','🦁'],['ثَعْلَب','🦊'],['صَقْر','🦅'],['سَمَكَة','🐟'],['بَيْت','🏠'],['بَاب','🚪'],['نَحْلَة','🐝'],['يَد','✋'],['بَطَّة','🦆'],['زَرَافَة','🦒'],['ذُرَة','🌽'],['طَائِرَة','✈️'],['ضِفْدَع','🐸'],['غَيْمَة','☁️'],['لَيْمُون','🍋'],['هَاتِف','📱'],['ظَرْف','✉️']];
+
+const AR_SND={'ا':['a','a as in apple'],'ب':['b','b as in ball'],'ت':['t','t as in tiger'],'ث':['th','th as in think'],'ج':['j','j as in jam'],'ح':['h','a soft breathy h from the throat'],'خ':['kh','kh, like clearing your throat'],'د':['d','d as in dog'],'ذ':['dh','th as in this'],'ر':['r','a rolled r'],'ز':['z','z as in zoo'],'س':['s','s as in sun'],'ش':['sh','sh as in ship'],'ص':['s','a big, heavy s'],'ض':['d','a big, heavy d'],'ط':['t','a big, heavy t'],'ظ':['dh','a big, heavy th'],'ع':['ʿ','a sound from deep in the throat'],'غ':['gh','gh, like gargling'],'ف':['f','f as in fish'],'ق':['q','a deep k from the back of the throat'],'ك':['k','k as in kite'],'ل':['l','l as in lion'],'م':['m','m as in moon'],'ن':['n','n as in nose'],'ه':['h','h as in hat'],'و':['w','w as in water'],'ي':['y','y as in yes']};
+const VOW=['a','i','u'],LVOW={'ا':'aa','و':'oo','ي':'ee'};
+const arTr=v=>{const l=v[0],h=hkOf(v.slice(0,2));if(v.length>=3&&LVOW[v[2]])return AR_SND[l][0]+LVOW[v[2]];if(h>=0)return AR_SND[l][0]+VOW[h];return AR_SND[l]?AR_EN[AR_ALL.indexOf(l)]:''};
+const arOpt=v=>({v,h:`<span>${v}</span><small class="tl">${arTr(v)}</small>`,ar:1});
+const AR_WT={'تُفَّاحَة':['tuffaaha','apple'],'حِصَان':['hisaan','horse'],'شَمْس':['shams','sun'],'فِيل':['feel','elephant'],'مَوْز':['mawz','banana'],'وَرْدَة':['warda','rose'],'خَرُوف':['kharoof','sheep'],'قَلَم':['qalam','pencil'],'كِتَاب':['kitaab','book'],'كَلْب':['kalb','dog'],'عِنَب':['ʿinab','grapes'],'دُبّ':['dubb','bear'],'قَمَر':['qamar','moon'],'جَمَل':['jamal','camel'],'أَسَد':['asad','lion'],'ثَعْلَب':['thaʿlab','fox'],'صَقْر':['saqr','falcon'],'سَمَكَة':['samaka','fish'],'بَيْت':['bayt','house'],'بَاب':['baab','door'],'نَحْلَة':['nahla','bee'],'يَد':['yad','hand'],'بَطَّة':['batta','duck'],'زَرَافَة':['zaraafa','giraffe'],'ذُرَة':['dhura','corn'],'طَائِرَة':['taaʼira','aeroplane'],'ضِفْدَع':['difdaʿ','frog'],'غَيْمَة':['ghayma','cloud'],'لَيْمُون':['laymoon','lemon'],'هَاتِف':['haatif','phone'],'ظَرْف':['dharf','envelope']};
+const arLetterLine=l=>`${arEn(l)} · ${AR_SND[l][1]}`;
 const arFirst=w=>{const c=w[0];return c==='أ'||c==='إ'||c==='آ'?'ا':c};
 const LONG=[['َ','ا','alif'],['ُ','و','waaw'],['ِ','ي','yaa']];
 
@@ -596,22 +604,22 @@ arhar(lv){
   else if(lv===2){const l=pick(AR_L);c=l+pick(HK);o=shuffle(HK.map(h=>l+h))}
   else{const l=pick(AR_L),h=pick(HK);c=l+h;const f=fam(l).filter(x=>x!==l);const extra=[...HK.filter(x=>x!==h).map(x=>l+x),(f.length?pick(f):pick(AR_L.filter(x=>x!==l)))+h];o=shuffle([c,...shuffle(extra).slice(0,3)])}
   const hi=hkOf(c);
-  return{show:'🎧 Listen. Tap the sound you hear.',say:'Listen, and tap the sound you hear.',body:'',ar:c,ans:o.map(v=>({v,h:v,ar:1})),c,yes:HK_T[hi],yesSay:HK_S[hi],arYes:c,
-    why:v=>hkOf(v)===hi?'Look at the dots. That is a different letter.':HK_T[hkOf(v)],whySay:v=>hkOf(v)===hi?'Look at the dots. That is a different letter.':HK_S[hkOf(v)],hint:'Tap the speaker to listen again.'}},
+  return{show:'🎧 Listen. Tap the sound you hear.',say:'Listen, and tap the sound you hear.',body:'',ar:c,ans:o.map(arOpt),c,yes:`${c} says “${arTr(c)}”. `+HK_T[hi],yesSay:`It says ${arTr(c)}. `+HK_S[hi],arYes:c,
+    why:v=>`${v} says “${arTr(v)}”. `+(hkOf(v)===hi?'Look at the dots. That is a different letter.':HK_T[hkOf(v)]),whySay:v=>`That one says ${arTr(v)}. `+(hkOf(v)===hi?'Look at the dots. That is a different letter.':HK_S[hkOf(v)]),hint:'Tap the speaker to listen again.'}},
 arfirst(lv){
-  const [w,e]=pick(AR_W),l=arFirst(w);
+  const [w,e]=pick(AR_W),l=arFirst(w),[wt,we]=AR_WT[w];
   let others=AR_ALL.filter(x=>x!==l);
   if(lv<3)others=others.filter(x=>!fam(l).includes(x));
   let o=mix(l,others,lv===1?3:4);
   if(lv===3){const f=fam(l).filter(x=>x!==l);if(f.length&&!o.some(x=>f.includes(x)))o[o.indexOf(o.find(x=>x!==l))]=pick(f)}
-  return{show:'🎧 Which letter does it start with?',say:'Listen. Which letter does it start with?',body:`<span class="emo xl">${e}</span><div class="arw">${w}</div>`,ar:w,
-    ans:shuffle(o).map(v=>({v,h:v,ar:1})),c:l,yes:`It starts with ${arEn(l)}.`,arYes:arName(l),why:v=>`That is ${arEn(v)}. Look at the first letter on the right.`,hint:'Arabic starts on the right side!'}},
+  return{show:'🎧 Which letter does it start with?',say:`Listen. ${wt} means ${we}. Which letter does it start with?`,body:`<span class="emo xl">${e}</span><div class="arw">${w}</div><div class="artr"><b>${wt}</b> = ${we}</div>`,ar:w,
+    ans:shuffle(o).map(arOpt),c:l,yes:`${wt} (${we}) starts with ${arLetterLine(l)}.`,yesSay:`${wt} means ${we}. It starts with ${arEn(l)}, ${AR_SND[l][1]}.`,arYes:arName(l),why:v=>`That is ${arLetterLine(v)}. Look at the first letter on the right.`,hint:'Arabic starts on the right side!'}},
 arlong(lv){
   const l=pick(AR_L.filter(x=>x!=='و'&&x!=='ي')),[h,hl,hn]=pick(LONG),c=l+h+hl;
   const shorts=shuffle(HK.map(x=>l+x));const o=shuffle([c,...shorts.slice(0,lv===1?1:lv===2?2:3)]);
-  return{show:'Find the <b>long</b> sound!',say:'Find the long sound. It has a helper letter: alif, waaw or yaa.',body:'',ans:o.map(v=>({v,h:v,ar:1})),c,
-    yes:`${c} is long. The helper letter ${hn} makes the sound longer.`,yesSay:`Yes! The helper letter ${hn} makes the sound longer.`,arTts:c,
-    why:()=>'That one is short. It has no helper letter after it.',hint:'Look for the extra letter: ا  و  ي'}},
+  return{show:'Find the <b>long</b> sound!',say:'Find the long sound. It has a helper letter: alif, waaw or yaa.',body:'',ans:o.map(arOpt),c,
+    yes:`${c} (“${arTr(c)}”) is long. The helper letter ${hn} makes the sound longer.`,yesSay:`Yes! The helper letter ${hn} makes the sound longer.`,arTts:c,
+    why:v=>`${v} (“${arTr(v)}”) is short. It has no helper letter after it.`,hint:'Look for the extra letter: ا  و  ي'}},
 flags(lv){
   const pool=lv===1?['uae','japan','portugal']:lv===2?['uae','japan','portugal','oman']:['uae','japan','portugal','oman'];
   const t=lv===1?'uae':pick(pool),o=mix(t,pool,lv===1?3:4);
@@ -741,8 +749,8 @@ const renderStats=()=>{const L=S.log||{},t=today(),days=Object.keys(L).sort();
 /* ================= Arabic audio ================= */
 const AR=window.AR_AUDIO||{};let arAu=null,arTok=0,arVoice=null;
 const arStop=()=>{arTok++;try{arAu&&arAu.pause()}catch(e){}};
-const arNow=k=>{if(!S.voice)return;try{if(arAu)arAu.pause();if(AR[k]){arAu=new Audio('data:audio/mpeg;base64,'+AR[k]);arAu.play().catch(()=>{});return}
-  if(hasTTS){arVoice=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))||null;if(arVoice){const u=new SpeechSynthesisUtterance(k);u.voice=arVoice;u.lang=arVoice.lang;u.rate=.75;speechSynthesis.speak(u)}}}catch(e){}};
+const arNow=k=>{if(!S.voice)return;try{if(arAu)arAu.pause();if(AR[k]){arAu=new Audio('data:audio/mpeg;base64,'+AR[k]);arAu.playbackRate=.8;arAu.preservesPitch=true;arAu.play().catch(()=>{});return}
+  if(hasTTS){arVoice=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))||null;if(arVoice){const u=new SpeechSynthesisUtterance(k);u.voice=arVoice;u.lang=arVoice.lang;u.rate=.6;speechSynthesis.speak(u)}}}catch(e){}};
 const playAr=(k,w=0)=>{const tok=++arTok;let n=0;const go=()=>{if(tok!==arTok)return;const ve=(window.__voEnd||0)-performance.now();if(ve>0&&n++<60)return setTimeout(go,Math.min(ve,400)+60);if(hasTTS&&speechSynthesis.speaking&&n++<80)return setTimeout(go,150);arNow(k)};setTimeout(go,w+300)};
 
 /* ================= Coding: Lola's path ================= */
@@ -877,7 +885,7 @@ const tc=$('#tcv'),tg=$('#tgd'),tbox=$('#tbox');
 const trSay=()=>{const it=TR[W.k].list[W.i];
   if(W.k==='num')say(`Let's write ${WORDS[+it]}. Start at the green dot and follow the arrows.`+(DIG[+it].length>1?' Then do line two.':''));
   else if(W.k==='en'){const p=PH_FIRST[it];say(`Let's write the letter ${it}${p?', like '+p[0][0]:''}. Go over the grey letter with your finger.`)}
-  else{say('Write this Arabic letter. Go over the grey letter. Arabic starts on the right.');playAr(arName(it))}};
+  else{say(`This letter is ${arEn(it)}. It sounds like ${AR_SND[it][1]}. Go over the grey letter. Arabic starts on the right.`);playAr(arName(it))}};
 const trGeom=()=>{const r=tbox.getBoundingClientRect();return{w:Math.max(200,r.width),h:Math.max(260,r.height)}};
 let TG=null;
 const trDraw=()=>{const {w,h}=trGeom(),dpr=Math.min(2,window.devicePixelRatio||1);[tc,tg].forEach(c=>{c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px'});
@@ -929,7 +937,7 @@ addEventListener('resize',()=>{if($('#write').classList.contains('on'))trDraw()}
 const renderChips=()=>{const T=TR[W.k],d=S[T.key]||{};$('#chips').innerHTML=T.list.map((it,i)=>`<button class="chip${d[it]?' d':''}${i===W.i?' cur':''}${W.k==='ar'?' arb':''}" data-wn="${i}" aria-label="${it}">${it}</button>`).join('');const c=$('#chips .cur');if(c)c.scrollIntoView({inline:'center',block:'nearest'})};
 const openTrace=(k,i)=>{curS=k==='num'?'maths':k==='en'?'phonics':'arabic';const T=TR[k];S[T.key]=S[T.key]||{};if(i===undefined){i=0;while(i<T.list.length-1&&S[T.key][T.list[i]])i++}
   W={k,i,strokes:[],cur:null,done:false,fails:0};show('write');const it=T.list[i];
-  $('#wbub').innerHTML=k==='num'?`Write <b>${it}</b>. Start at the green dot!`:k==='en'?`Write the letter <b>${it}</b>!`:`Write <b class="arb">${it}</b>. Start on the right!`;
+  $('#wbub').innerHTML=k==='num'?`Write <b>${it}</b>. Start at the green dot!`:k==='en'?`Write the letter <b>${it}</b>!`:`Write <b class="arb">${it}</b>: ${arLetterLine(it)}. Start on the right!`;
   $('#wcnt').innerHTML=k==='num'?(+it?pics(+it,'star',0,true):'<span style="font-size:20px;color:var(--soft)">0 means nothing at all</span>'):k==='en'&&PH_FIRST[it]?`<span class="emo">${PH_FIRST[it][0][1]}</span><b style="font-size:26px;margin-left:8px">${PH_FIRST[it][0][0]}</b>`:'';
   renderChips();requestAnimationFrame(()=>{trDraw();trSay()})};
 const openWrite=n=>openTrace('num',n);
