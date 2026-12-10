@@ -226,6 +226,7 @@ details.par[open]{box-shadow:var(--e2)}
 #tgd{pointer-events:none}
 .chip.arb{font-size:24px;line-height:1}
 
+.insh{margin:16px 0 4px;font-size:19px}.insl{margin:10px 0 2px}.ins{margin:2px 0 4px;padding-left:22px;font-size:15px}.ins li{margin:2px 0}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="apple" viewBox="0 0 40 40"><path d="M20 12c-4-4-15-3-15 9 0 9 7 16 11 16 2 0 3-1 4-1s2 1 4 1c4 0 11-7 11-16 0-12-11-13-15-9z" fill="#e8413a"/><path d="M12 18c0-3 2-5 4-5" stroke="#ff9d8f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M20 12c0-4 1-7 3-8" stroke="#7a4a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22 8c3-4 9-4 10-2-3 3-7 3-10 2z" fill="#3fbf5f"/></symbol>
@@ -266,7 +267,7 @@ details.par[open]{box-shadow:var(--e2)}
   <div id="tiles"></div>
   <details class="par" id="parent"><summary>📊 Para a mamãe e o papai: acertos, erros e tempo</summary>
     <div id="pstats"></div>
-    <p style="margin:12px 0 0">Cada jogo tem 5 perguntas lidas em voz alta e mostra na hora se está certo ou errado, com a explicação. 2 ou 3 estrelas sobem o nível (3 níveis). Meta diária: 30 minutos de uso ativo = prêmio de 2 dirhams ou passeio surpresa.</p>
+    <p style="margin:12px 0 0">Cada jogo tem 5 perguntas lidas em voz alta e mostra na hora se está certo ou errado, com a explicação. Cada matéria tem uma trilha de 4 semanas: cada jogo pede 3 rodadas boas (2 ou 3 estrelas) por nível para abrir o próximo passo. Meta diária: 30 minutos de uso ativo = prêmio de 2 dirhams ou passeio surpresa.</p>
     <p id="vstat" style="margin:8px 0 0;font-weight:700">Checking the voice…</p>
     <div class="row"><label for="nm">Nome</label><input id="nm" maxlength="20" autocomplete="off"><button class="btn alt" id="voice"></button><button class="btn alt" id="reset">Apagar progresso</button></div>
   </details>
@@ -671,7 +672,7 @@ const GAMES=[...TOPICS.map(t=>({...t,s:'maths'})),
  {id:'pattern',s:'code',name:'Patterns',sub:'What comes next?',ic:'🔴'}];
 const GM=id=>GAMES.find(g=>g.id===id);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const rec=(gid,ok)=>{const g=GM(gid);if(!g)return;S.log=S.log||{};const t=today(),d=S.log[t]||(S.log[t]={}),r=d[g.s]||(d[g.s]=[0,0]);r[ok?0:1]++;const ks=Object.keys(S.log).sort();while(ks.length>120)delete S.log[ks.shift()];save()};
+const rec=(gid,ok)=>{const g=GM(gid);if(!g)return;S.log=S.log||{};const t=today(),d=S.log[t]||(S.log[t]={}),r=d[g.s]||(d[g.s]=[0,0]);r[ok?0:1]++;const ks=Object.keys(S.log).sort();while(ks.length>120)delete S.log[ks.shift()];S.glog=S.glog||{};const gd=S.glog[t]||(S.glog[t]={}),gr=gd[gid]||(gd[gid]=[0,0]);gr[ok?0:1]++;const gk=Object.keys(S.glog).sort();while(gk.length>120)delete S.glog[gk.shift()];save()};
 let curS='maths';
 const lvDots=lv=>'<span class="lv">'+[1,2,3].map(i=>`<i class="${i<=lv?'f':''}"></i>`).join('')+'</span>';
 const OFF=[0,64,96,64,0,-64,-96,-64];
@@ -699,6 +700,28 @@ const openSubj=id=>{curS=id;const s=SUBJ.find(x=>x.id===id),P=subjPos(id);
     `<div class="pn fin"><span class="trophy">${P.i>=P.ss.length?'🏆':'🎁'}</span><div class="nl"><b>${P.i>=P.ss.length?'Subject complete!':'Finish line'}</b></div></div>`;
   show('subj');const nw=$('#path .node.now');if(nw)setTimeout(()=>nw.scrollIntoView({block:'center',behavior:'smooth'}),150);
   say(P.i>=P.ss.length?`${s.name}! You finished everything! You can play any game again.`:`${s.name}! Tap the shining game.`)};
+const TIP={story:'ler os probleminhas juntas e contar os desenhos com o dedo',write:'traçar os números devagar, começando no ponto verde',count:'contar objetos da casa tocando um por um',compare:'comparar dois grupos de brinquedos: qual tem mais?',bonds:'brincar de "quanto falta para 10" com os dedos',add:'juntar dois grupos de objetos e contar tudo',sub:'tirar objetos de um grupo e contar o que sobra',shapes:'achar formas pela casa (círculo, quadrado, triângulo)',
+ phfirst:'dizer palavras devagar e ouvir o primeiro som',phsf:'praticar sh, ch, th com palavras do dia a dia',phread:'ler palavrinhas de 3 letras juntando os sons',writeen:'traçar as letras com o dedo, devagar',enread:'ler a historinha em voz alta antes de responder',enbuild:'montar frases curtas começando pela letra maiúscula',engap:'ler a frase com cada palavra e ver qual faz sentido',
+ senses:'brincar de "com o que eu sinto isso?" (ver, ouvir, cheirar…)',body:'nomear partes do corpo em inglês no banho ou ao vestir',needs:'conversar sobre o que precisamos e o que só queremos',seasons:'falar das 4 estações e das roupas de cada uma',weather:'olhar o tempo pela janela e escolher o símbolo',
+ arhar:'ouvir e repetir ba, bi, bu (fatha, kasra, damma)',arfirst:'falar palavras em árabe e achar a primeira letra',arlong:'comparar som curto e longo (ba / baa)',writear:'traçar as letras árabes começando pela direita',flag:'pintar a bandeira dos EAU no papel',flags:'mostrar bandeiras dos países que vocês visitaram',robot:'brincar de "robô": dar comandos de setas para alguém andar',pattern:'fazer sequências com blocos ou frutas: vermelho, azul, vermelho…'};
+const insights=()=>{const G2=S.glog||{},days=Object.keys(G2).sort();if(!days.length)return '';
+  const w=new Date();w.setDate(w.getDate()-6);const ws=w.getFullYear()+'-'+String(w.getMonth()+1).padStart(2,'0')+'-'+String(w.getDate()).padStart(2,'0');
+  const agg=f=>{const r={};for(const d of days)if(f(d))for(const [g,v] of Object.entries(G2[d])){r[g]=r[g]||[0,0];r[g][0]+=v[0];r[g][1]+=v[1]}return r};
+  const A=agg(()=>true),N=agg(d=>d>=ws),O=agg(d=>d<ws),acc=v=>v&&v[0]+v[1]?v[0]/(v[0]+v[1]):null,n=v=>v?v[0]+v[1]:0;
+  const nm=g=>{const x=GM(g);return x?`${x.name} <span class="mut">(${SUBJ_PT[x.s]})</span>`:g};
+  const gs=Object.keys(A).filter(g=>n(A[g])>=5);
+  const hard=gs.filter(g=>acc(A[g])<.7).sort((a,b)=>acc(A[a])-acc(A[b])).slice(0,4);
+  const up=Object.keys(N).filter(g=>n(N[g])>=5&&n(O[g])>=5&&acc(N[g])-acc(O[g])>=.1).sort((a,b)=>(acc(N[b])-acc(O[b]))-(acc(N[a])-acc(O[a]))).slice(0,4);
+  const good=gs.filter(g=>acc(A[g])>=.85).sort((a,b)=>acc(A[b])-acc(A[a])).slice(0,4);
+  const p=v=>Math.round(acc(v)*100)+'%';
+  const li=(arr,f)=>arr.length?'<ul class="ins">'+arr.map(f).join('')+'</ul>':'';
+  let h='<h3 class="insh">🔎 Dificuldades e progresso</h3>';
+  if(!gs.length)return h+'<p class="mut">Ainda há poucas respostas. Depois de 5 respostas num jogo, aparece aqui onde ela tem dificuldade e onde melhorou.</p>';
+  h+=hard.length?'<p class="insl">😕 <b>Onde teve mais dificuldade</b></p>'+li(hard,g=>`<li>${nm(g)}: ${p(A[g])} de acerto (${A[g][1]} erros)</li>`):'<p class="insl">😊 <b>Nenhum jogo com muita dificuldade</b> (todos acima de 70%).</p>';
+  if(up.length)h+='<p class="insl">📈 <b>Onde melhorou</b> (últimos 7 dias × antes)</p>'+li(up,g=>`<li>${nm(g)}: de ${p(O[g])} para ${p(N[g])}</li>`);
+  if(good.length)h+='<p class="insl">⭐ <b>Pontos fortes</b></p>'+li(good,g=>`<li>${nm(g)}: ${p(A[g])}</li>`);
+  if(hard.length)h+='<p class="insl">💡 <b>Onde pode melhorar: sugestões</b></p>'+li(hard,g=>`<li>${nm(g)}: ${TIP[g]||'jogar mais umas rodadas com calma'}.</li>`);
+  return h};
 const renderStats=()=>{const L=S.log||{},t=today(),days=Object.keys(L).sort();
   const w=new Date();w.setDate(w.getDate()-6);const ws=w.getFullYear()+'-'+String(w.getMonth()+1).padStart(2,'0')+'-'+String(w.getDate()).padStart(2,'0');
   const sum=f=>{const r={};for(const d of days)if(f(d))for(const [k,v] of Object.entries(L[d])){r[k]=r[k]||[0,0];r[k][0]+=v[0];r[k][1]+=v[1]}return r};
@@ -713,7 +736,7 @@ const renderStats=()=>{const L=S.log||{},t=today(),days=Object.keys(L).sort();
   (prize?`<p class="prz">Prêmio de hoje: <b>${prize}</b> (entregar no fim do dia)</p>`:`<p class="prz mut">Prêmio: ${30-min} min para ganhar 2 dirhams ou passeio surpresa.</p>`)+
   `<div class="tw"><table class="stt"><thead><tr><th>Matéria</th><th>Hoje</th><th>7 dias</th><th>Total</th><th>%</th></tr></thead><tbody>${SUBJ.map(s=>`<tr><td><span class="${s.ar?'arb sm':''}">${s.ic}</span> ${SUBJ_PT[s.id]}</td><td>${cell(T[s.id])}</td><td>${cell(W[s.id])}</td><td>${cell(A[s.id])}</td><td><b>${pct(A[s.id])}</b></td></tr>`).join('')}</tbody></table></div>`+
   (last.length?`<p style="margin:12px 0 4px;font-weight:800">Últimos dias</p><div class="days">${last.map(d=>{const r=tot(L[d]);return `<div><span>${d.slice(8)}/${d.slice(5,7)}</span><span class="okc">✅ ${r[0]}</span><span class="noc">❌ ${r[1]}</span></div>`}).join('')}</div>`:'')+
-  `<p class="mut" style="margin-top:10px">Acerto = toque na resposta certa. Erro = toque numa resposta errada. Os dados ficam só neste aparelho.</p>`};
+  insights()+`<p class="mut" style="margin-top:10px">Acerto = toque na resposta certa. Erro = toque numa resposta errada. Os dados ficam só neste aparelho.</p>`};
 
 /* ================= Arabic audio ================= */
 const AR=window.AR_AUDIO||{};let arAu=null,arTok=0,arVoice=null;
