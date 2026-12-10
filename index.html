@@ -228,6 +228,22 @@ details.par[open]{box-shadow:var(--e2)}
 
 .insh{margin:16px 0 4px;font-size:19px}.insl{margin:10px 0 2px}.ins{margin:2px 0 4px;padding-left:22px;font-size:15px}.ins li{margin:2px 0}
 .ab.arb{flex-direction:column;display:inline-flex;align-items:center;justify-content:center}.ab .tl{display:block;font-family:"Baloo 2",sans-serif;direction:ltr;font-size:clamp(18px,3.6vw,24px);line-height:1;margin-top:-4px;font-weight:800;color:#5a3d00}.artr{font-size:clamp(20px,4vw,26px);direction:ltr}.artr b{color:var(--coral)}
+.figsv{width:clamp(110px,24vw,150px);height:auto;display:block}
+.ab.fg{background:var(--card);box-shadow:0 7px 0 rgba(0,0,0,.14);padding:8px}
+.ab.ntb{background:var(--card);color:#3a1838;box-shadow:0 7px 0 rgba(0,0,0,.14);padding:10px 14px}
+.nt{height:clamp(54px,11vw,72px);width:auto;display:inline-block}.ntbig .nt{height:clamp(110px,24vw,150px)}
+.pats{display:inline-flex;gap:2px;align-items:flex-end}.pats .nt{height:clamp(40px,8vw,54px)}
+#hbtrack{display:flex;flex-direction:column;gap:10px;width:100%;align-items:center}
+.hbl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sy{font-size:clamp(22px,4.6vw,32px);font-weight:800;padding:6px 14px;border-radius:16px;background:light-dark(#fbe3ee,#5a2858);transition:transform .1s}
+.sy.now{background:var(--sun);transform:translateY(-6px) scale(1.12);box-shadow:0 4px 0 #d9a21c}
+.sy.g{background:var(--leaf);color:#fff}.sy.e,.sy.l{background:#ffb020;color:#1d2a44}.sy.m{background:var(--coral);color:#fff}
+.hbst{font-size:34px;text-align:center;margin-top:8px}
+.hbkey{display:flex;gap:8px;justify-content:center;font-size:14px;font-weight:800;margin-top:4px}.hbkey span{padding:2px 8px;border-radius:8px;color:#fff}.hbkey .g{background:var(--leaf)}.hbkey .e,.hbkey .l{background:#ffb020;color:#1d2a44}.hbkey .m{background:var(--coral)}
+.hbpad{display:flex;justify-content:center;margin-top:16px}
+#hbdrum{width:min(60vw,240px);height:min(60vw,240px);border-radius:50%;font-size:min(30vw,120px);background:radial-gradient(circle at 40% 35%,#fff,#ffd1e6);box-shadow:0 10px 0 #db2777,0 20px 30px -14px #db2777;touch-action:none;font-family:var(--emo)}
+#hbdrum.bang{animation:pop .2s}
+
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="apple" viewBox="0 0 40 40"><path d="M20 12c-4-4-15-3-15 9 0 9 7 16 11 16 2 0 3-1 4-1s2 1 4 1c4 0 11-7 11-16 0-12-11-13-15-9z" fill="#e8413a"/><path d="M12 18c0-3 2-5 4-5" stroke="#ff9d8f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M20 12c0-4 1-7 3-8" stroke="#7a4a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22 8c3-4 9-4 10-2-3 3-7 3-10 2z" fill="#3fbf5f"/></symbol>
@@ -319,6 +335,14 @@ details.par[open]{box-shadow:var(--e2)}
   <div class="pad flagpad"><div id="fmodel"></div><svg id="fsvg" viewBox="0 0 120 60"></svg></div>
   <div class="pal" id="pal"></div>
   <div class="wrow"><button class="ibtn re" id="fClr" aria-label="Start again"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 11-6 6H4a8 8 0 108-8z" fill="#1d2a44"/></svg>Again</button><button class="ibtn go" id="fChk" aria-label="Check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Check</button></div>
+</section>
+
+<section id="drum" class="scr">
+  <div class="top"><button class="round" id="hbHome" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="var(--sea)"/></svg></button><div class="chips" id="hbchips"></div><button class="round" id="hbSay" aria-label="Hear again"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--coral)"/><path d="M16 8a5 5 0 010 8M18.5 5.5a8.5 8.5 0 010 13" stroke="var(--coral)" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
+  <div class="ask"><svg class="owl" id="owlD" viewBox="0 0 120 130"><use href="#owl"/></svg><div class="bub" id="hbbub"></div></div><p class="kr-slot"></p>
+  <div class="stage hbstage"><div id="hbtrack"></div><div id="hbres"></div></div>
+  <div class="wrow"><button class="ibtn re" id="hbListen" aria-label="Listen">🎧 Listen</button><button class="ibtn go" id="hbPlay" aria-label="Play">▶ Play</button><button class="ibtn cl" id="hbmode" aria-label="Microphone or tap">👆 Tap mode</button></div>
+  <div class="hbpad"><button id="hbdrum" aria-label="Drum">🥁</button></div>
 </section>
 
 <section id="done" class="scr"><div class="top"><button class="round" id="dHome2" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="var(--sea)"/></svg></button></div><div class="done">
@@ -690,7 +714,7 @@ const SPECIAL={write:['w',[4,8,11]],writeen:['we',[9,18,26]],writear:['wa',[10,2
 const specN=id=>id==='flag'?(S.flagw||0):Object.keys(S[SPECIAL[id][0]]||{}).length;
 const pd=id=>{const p=prog(id);if(!p.d){p.d={};for(let l=1;l<(p.lv||1);l++)p.d[l]=ROUNDS}return p.d};
 const steps=sid=>{const gs=GAMES.filter(g=>g.s===sid),o=[];for(const lv of [1,2,3])for(const g of gs)o.push({g,lv});return o};
-const stepN=st=>{if(SPECIAL[st.g.id]){const b=SPECIAL[st.g.id][1][st.lv-1];return[Math.min(specN(st.g.id),b),b]}return[Math.min(pd(st.g.id)[st.lv]||0,ROUNDS),ROUNDS]};
+const stepN=st=>{if(st.g.id==='hbd')return[Math.min((S.hbd||{})[st.lv]||0,2),2];if(SPECIAL[st.g.id]){const b=SPECIAL[st.g.id][1][st.lv-1];return[Math.min(specN(st.g.id),b),b]}return[Math.min(pd(st.g.id)[st.lv]||0,ROUNDS),ROUNDS]};
 const stepDone=st=>{const[a,b]=stepN(st);return a>=b};
 const subjPos=sid=>{const ss=steps(sid);let i=ss.findIndex(x=>!stepDone(x));if(i<0)i=ss.length;const per=Math.ceil(ss.length/4);return{ss,i,per,week:Math.min(4,Math.floor(i/per)+1),pct:Math.round(i/ss.length*100)}};
 const renderHome=()=>{
@@ -745,6 +769,165 @@ const renderStats=()=>{const L=S.log||{},t=today(),days=Object.keys(L).sort();
   `<div class="tw"><table class="stt"><thead><tr><th>Matéria</th><th>Hoje</th><th>7 dias</th><th>Total</th><th>%</th></tr></thead><tbody>${SUBJ.map(s=>`<tr><td><span class="${s.ar?'arb sm':''}">${s.ic}</span> ${SUBJ_PT[s.id]}</td><td>${cell(T[s.id])}</td><td>${cell(W[s.id])}</td><td>${cell(A[s.id])}</td><td><b>${pct(A[s.id])}</b></td></tr>`).join('')}</tbody></table></div>`+
   (last.length?`<p style="margin:12px 0 4px;font-weight:800">Últimos dias</p><div class="days">${last.map(d=>{const r=tot(L[d]);return `<div><span>${d.slice(8)}/${d.slice(5,7)}</span><span class="okc">✅ ${r[0]}</span><span class="noc">❌ ${r[1]}</span></div>`}).join('')}</div>`:'')+
   insights()+`<p class="mut" style="margin-top:10px">Acerto = toque na resposta certa. Erro = toque numa resposta errada. Os dados ficam só neste aparelho.</p>`};
+
+/* ================= v6: Drums, Jiu-jitsu, Gymnastics ================= */
+SUBJ.push({id:'drums',name:'Drums',sub:'Happy Birthday and rhythm',col:'#db2777',c2:'#f472b6',ic:'🥁'},
+ {id:'bjj',name:'Jiu-jitsu',sub:'Positions, moves and points',col:'#1d4ed8',c2:'#60a5fa',ic:'🥋'},
+ {id:'gym',name:'Gymnastics',sub:'Shapes and apparatus',col:'#c026d3',c2:'#e879f9',ic:'🤸'});
+Object.assign(SUBJ_PT,{drums:'Bateria',bjj:'Jiu-jitsu',gym:'Ginástica'});
+GAMES.push({id:'hbd',s:'drums',name:'Play Happy Birthday',sub:'Play along with Lola',ic:'🎂'},
+ {id:'drumread',s:'drums',name:'Read the notes',sub:'ta, ti-ti, shh',ic:'🎵'},
+ {id:'rhythm',s:'drums',name:'Listen and find',sub:'Which rhythm did you hear?',ic:'👂'},
+ {id:'bjjpos',s:'bjj',name:'Positions',sub:'Mount, guard, back…',ic:'🥋'},
+ {id:'bjjmove',s:'bjj',name:'My moves',sub:'Armbar, upa, double leg…',ic:'💪'},
+ {id:'bjjpts',s:'bjj',name:'Points',sub:'The score board',ic:'🏅'},
+ {id:'gymshape',s:'gym',name:'Body shapes',sub:'Tuck, pike, straddle…',ic:'🤸'},
+ {id:'gymapp',s:'gym',name:'Apparatus and rules',sub:'Beam, bars, vault, floor',ic:'🏅'});
+Object.assign(TIP,{hbd:'bater palmas cantando Parabéns, uma palma em cada sílaba',drumread:'bater palmas falando “ta” e “ti-ti”',rhythm:'você bate um ritmo e ela repete',bjjpos:'mostrar as posições no tapete com um bichinho de pelúcia',bjjmove:'pedir para ela explicar cada golpe com as próprias palavras',bjjpts:'brincar de juiz: quantos pontos vale?',gymshape:'fazer as formas (grupada, carpada, afastada) no tapete',gymapp:'ver vídeos curtos de ginástica e nomear os aparelhos'});
+
+/* ---- stick figures (illustrations, no photos) ---- */
+const fig=(p,col,w=7)=>`<g fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p.l.map(l=>`<polyline points="${l.map(q=>q.join(',')).join(' ')}"/>`).join('')}</g><circle cx="${p.h[0]}" cy="${p.h[1]}" r="8" fill="${col}"/>`;
+const scene=(parts,floor=true)=>`<svg class="figsv" viewBox="0 0 100 100">${floor?'<path d="M2 97H98" stroke="#d9b98f" stroke-width="4" stroke-linecap="round"/>':''}${parts}</svg>`;
+const PK='#ff4fa3',BL='#2f5bd8',GR='#8e98a8';
+const GYM={
+ star:{h:[50,14],l:[[[50,22],[50,56]],[[18,6],[50,30],[82,6]],[[24,94],[50,56],[76,94]]],f:1},
+ tuck:{h:[40,28],l:[[[44,36],[60,56]],[[60,56],[42,48],[54,68]],[[46,40],[46,56]]],f:0},
+ pike:{h:[28,40],l:[[[34,46],[52,78]],[[52,78],[86,40]],[[34,48],[78,44]]],f:0},
+ straddle:{h:[50,16],l:[[[50,24],[50,60]],[[8,40],[50,60],[92,40]],[[38,54],[50,30],[62,54]]],f:0},
+ handstand:{h:[50,80],l:[[[50,70],[50,40]],[[46,6],[50,40],[54,6]],[[40,96],[50,70],[60,96]]],f:1},
+ bridge:{h:[22,74],l:[[[30,62],[56,40]],[[30,62],[20,94]],[[56,40],[74,60],[82,94]]],f:1},
+ splits:{h:[50,32],l:[[[50,40],[50,82]],[[6,94],[50,82],[94,94]],[[32,18],[50,46],[68,18]]],f:1}};
+const GYM_D={star:'arms and legs out wide, like a star',tuck:'knees hugged to your chest, like a little ball',pike:'legs straight and together, body folded in half',straddle:'legs straight and wide apart',handstand:'upside down on your hands, legs straight up',bridge:'tummy up to the sky, hands and feet on the floor',splits:'one leg in front, one leg behind, flat on the floor'};
+const gymPic=k=>scene(fig(GYM[k],PK),GYM[k].f);
+const BOT={h:[12,76],l:[[[18,78],[62,80]],[[62,80],[76,68],[92,82]]]};
+const BJJ={
+ mount:fig(BOT,GR)+fig({h:[44,24],l:[[[44,32],[44,62]],[[44,62],[32,74],[26,88]],[[44,40],[30,58]],[[44,40],[58,58]]]},BL),
+ side:fig(BOT,GR)+fig({h:[28,56],l:[[[34,60],[64,62]],[[64,62],[76,80],[94,84]],[[36,62],[22,72]],[[50,60],[46,74]]]},BL),
+ back:fig({h:[62,30],l:[[[62,38],[64,74]],[[64,74],[92,80]],[[62,44],[76,58]]]},GR)+fig({h:[42,26],l:[[[42,34],[44,76]],[[44,76],[72,70],[84,80]],[[42,42],[64,46]]]},BL),
+ kob:fig(BOT,GR)+fig({h:[50,20],l:[[[50,28],[52,54]],[[52,54],[44,72],[64,76]],[[52,54],[74,64],[80,94]],[[50,36],[36,48]]]},BL),
+ guard:fig({h:[10,76],l:[[[16,78],[42,80]],[[42,80],[52,60],[70,62]],[[20,76],[34,64]]]},GR)+fig({h:[66,26],l:[[[66,34],[68,64]],[[68,64],[74,82],[94,84]],[[66,42],[50,66]]]},BL),
+ double:fig({h:[72,12],l:[[[72,20],[72,54]],[[66,94],[72,54],[78,94]],[[72,26],[62,42]]]},GR)+fig({h:[58,52],l:[[[52,56],[26,58]],[[52,58],[76,68]],[[26,58],[38,76],[38,94]],[[26,58],[16,78],[8,94]]]},BL)};
+const BJJ_N={mount:'the mount',side:'side control',back:'back mount',kob:'knee on belly',guard:'the guard',double:'a double leg'};
+const BJJ_D={mount:'You sit on your partner’s belly, one knee on each side.',side:'You lie across your partner’s chest, chest to chest.',back:'You are behind your partner, with your legs hooked in front.',kob:'One knee on your partner’s belly, the other foot on the mat.',guard:'You are on your back with your legs around your partner.',double:'You grab both legs and take your partner down.'};
+const bjjPic=k=>scene(BJJ[k]);
+const APP={beam:'<rect x="4" y="24" width="92" height="9" rx="2" fill="#c08b5c"/><path d="M20 33L15 66M80 33L85 66" stroke="#777" stroke-width="4"/><path d="M2 68H98" stroke="#d9b98f" stroke-width="4"/>',
+ bars:'<path d="M18 66V36M70 66V36M34 66V10M86 66V10" stroke="#777" stroke-width="3"/><path d="M14 38H74M30 12H90" stroke="#c08b5c" stroke-width="4" stroke-linecap="round"/><path d="M2 68H98" stroke="#d9b98f" stroke-width="4"/>',
+ vault:'<rect x="44" y="18" width="44" height="12" rx="6" fill="#ff8fc8"/><path d="M66 30V66" stroke="#777" stroke-width="6"/><path d="M6 66L30 56V66z" fill="#2f7cf6"/><path d="M2 68H98" stroke="#d9b98f" stroke-width="4"/>',
+ floor:'<rect x="6" y="30" width="88" height="34" rx="3" fill="#5b8def"/><rect x="12" y="35" width="76" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>'};
+const APP_N={beam:'the balance beam',bars:'the uneven bars',vault:'the vault',floor:'the floor'};
+const APP_D={beam:'You walk, turn and jump on a thin beam.',bars:'You swing and hold on to two bars.',vault:'You run, bounce on the springboard and jump over the table.',floor:'You dance, tumble and jump on a big springy mat.'};
+const appPic=k=>`<svg class="figsv" viewBox="0 0 100 70">${APP[k]}</svg>`;
+
+/* ---- music notation ---- */
+const NOTE={ta:'<ellipse cx="14" cy="46" rx="8" ry="6" transform="rotate(-20 14 46)" fill="currentColor"/><path d="M21 44V8" stroke="currentColor" stroke-width="3"/>',
+ titi:'<ellipse cx="10" cy="46" rx="7" ry="5.5" transform="rotate(-20 10 46)" fill="currentColor"/><ellipse cx="32" cy="46" rx="7" ry="5.5" transform="rotate(-20 32 46)" fill="currentColor"/><path d="M16 44V10M38 44V10" stroke="currentColor" stroke-width="3"/><path d="M16 10H38" stroke="currentColor" stroke-width="6"/>',
+ taa:'<ellipse cx="14" cy="46" rx="8" ry="6" transform="rotate(-20 14 46)" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 44V8" stroke="currentColor" stroke-width="3"/>',
+ shh:'<path d="M14 10l10 12-8 8 10 12c-8-4-14 0-8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>',
+ whole:'<ellipse cx="22" cy="32" rx="11" ry="8" fill="none" stroke="currentColor" stroke-width="4"/>'};
+const NOTE_W={ta:44,titi:46,taa:44,shh:40,whole:44};
+const NOTE_B={ta:1,titi:1,taa:2,shh:1,whole:4},NOTE_SAY={ta:'ta',titi:'ti ti',taa:'ta a',shh:'shh',whole:'ta a a a'};
+const NOTE_D={ta:'A crotchet says “ta”. It lasts 1 beat.',titi:'Two quavers joined together say “ti-ti”. Together they last 1 beat.',taa:'A minim has an empty head. It says “ta-a” and lasts 2 beats.',shh:'A rest says “shh”. You do not play for 1 beat.',whole:'A semibreve has no stem. It says “ta-a-a-a” and lasts 4 beats.'};
+const noteSvg=k=>`<svg class="nt" viewBox="0 0 ${NOTE_W[k]} 56">${NOTE[k]}</svg>`;
+const patSvg=p=>`<span class="pats">${p.map(noteSvg).join('')}</span>`;
+const PATS1=[['ta','ta','ta','ta'],['ta','ta','titi','ta'],['titi','titi','ta','ta'],['ta','shh','ta','shh'],['ta','titi','ta','titi'],['titi','ta','titi','ta']],PATS2=[...PATS1,['taa','ta','ta'],['ta','ta','taa'],['titi','titi','taa'],['ta','shh','titi','ta']];
+let afterTok=0;const afterSpeech=(fn,w=0)=>{const tok=++afterTok;let n=0;const go=()=>{if(tok!==afterTok)return;const ve=(window.__voEnd||0)-performance.now();if(ve>0&&n++<60)return setTimeout(go,Math.min(ve,400)+60);if(hasTTS&&speechSynthesis.speaking&&n++<80)return setTimeout(go,150);fn()};setTimeout(go,w+300)};
+const playPat=p=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const b=.6;let t=ac.currentTime+.15;
+  for(let i=0;i<4;i++)hit(t+i*b,.25,1400);t+=4*b;for(const k of p){if(k==='ta')hit(t);else if(k==='titi'){hit(t);hit(t+b/2)}else if(k==='taa')hit(t);t+=NOTE_B[k]*b}}catch(e){}};
+const hit=(t,v=.9,f=150)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f/3,t+.18);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)};
+
+Object.assign(G,{
+drumread(lv){
+  const pool=lv===1?['ta','titi','shh']:lv===2?['ta','titi','taa','shh']:['ta','titi','taa','shh','whole'];const k=pick(pool);
+  if(lv===1||Math.random()<.5){const o=mix(k,pool,Math.min(pool.length,lv===1?3:4));
+    return{show:`Which one says <b>“${NOTE_SAY[k]}”</b>?`,say:`Which note says ${NOTE_SAY[k]}?`,body:'',ans:o.map(v=>({v,h:noteSvg(v),sh:1,nt:1})),c:k,yes:NOTE_D[k],why:v=>NOTE_D[v],hint:'Look at the head and the stem.'}}
+  const b=NOTE_B[k];return{show:'How many beats does this note last?',say:'How many beats does this note last?',body:`<span class="ntbig">${noteSvg(k)}</span>`,ans:[1,2,4].map(v=>({v,h:v})),c:b,yes:NOTE_D[k],why:()=>NOTE_D[k],hint:'Clap it and count.'}},
+rhythm(lv){
+  const pool=lv===3?PATS2:PATS1,p=pick(pool),o=[p,...shuffle(pool.filter(x=>x!==p)).slice(0,lv===1?1:2)];const id=x=>x.join('-');
+  return{show:'🎧 Listen. Which rhythm did you hear?',say:'Listen to the drum. Which rhythm did you hear?',body:'',play:p,ans:shuffle(o).map(x=>({v:id(x),h:patSvg(x),sh:1,nt:1})),c:id(p),
+    yes:`It goes: ${p.map(k=>NOTE_SAY[k]).join(', ')}.`,why:()=>`Listen again and say it: ${p.map(k=>NOTE_SAY[k]).join(', ')}.`,hint:'Tap the speaker to hear it again, and clap along.'}},
+bjjpos(lv){
+  const pool=lv===1?['mount','side','guard']:lv===2?['mount','side','guard','back','kob']:Object.keys(BJJ);const k=pick(pool),o=mix(k,pool,lv===1?3:4);
+  return{show:`Which picture shows <b>${BJJ_N[k]}</b>?`,say:`Which picture shows ${BJJ_N[k]}? You are blue.`,body:'',ans:o.map(v=>({v,h:bjjPic(v),sh:1,fg:1})),c:k,cl:BJJ_N[k],yes:BJJ_D[k],why:v=>`That is ${BJJ_N[v]}. ${BJJ_D[v]}`,hint:'Look where the blue person is.'}},
+bjjmove(lv){
+  const Q=[[1,'Which move takes your partner down by grabbing both legs?','double leg',[['double leg','🦵'],['armbar','💪'],['upa','🌉']],'A double leg grabs both legs to take your partner down.'],
+   [1,'If a move hurts, what do you do?','tap',[['tap','👋'],['shout','😱'],['keep going','🏃']],'Always tap! Tapping means stop. Then your partner lets go.'],
+   [1,'Your partner taps. What do you do?','let go',[['let go','🤲'],['squeeze more','💪'],['run away','🏃']],'When your partner taps, you let go straight away.'],
+   [1,'What colour is your belt?','white',[['white','⚪'],['black','⚫'],['blue','🔵']],'You have a white belt with 1 stripe. Well done!'],
+   [2,'Your partner sits on your belly. Which escape do you use?','upa',[['upa','🌉'],['armbar','💪'],['double leg','🦵']],'Upa: lift your hips up like a bridge and roll your partner over.'],
+   [2,'In upa, what do you do?','bridge and roll',[['bridge and roll','🌉'],['jump up','⬆️'],['lie still','😴']],'In upa you bridge your hips up high and roll to the side.'],
+   [2,'You sit down and put your partner between your legs. What is it called?','pulling guard',[['pulling guard','🪑'],['mount','🐴'],['upa','🌉']],'Pulling guard: you sit down and bring your partner into your guard.'],
+   [2,'Which move makes the arm straight?','armbar',[['armbar','💪'],['americana','🔑'],['upa','🌉']],'An armbar keeps the arm straight. Go slowly and let go when your partner taps.'],
+   [3,'Which move bends the arm like an L and turns it like a key?','americana',[['americana','🔑'],['armbar','💪'],['double leg','🦵']],'The americana bends the arm like an L, like turning a key.'],
+   [3,'Which one is a submission?','armbar',[['armbar','💪'],['mount','🐴'],['guard','🛡️']],'A submission makes your partner tap, like the armbar or the americana.'],
+   [3,'Which one is a takedown?','double leg',[['double leg','🦵'],['americana','🔑'],['side control','↔️']],'A takedown starts standing up and brings your partner to the mat.'],
+   [3,'Where can you do an armbar from?','mount',[['mount','🐴'],['standing far away','🚶'],['sitting alone','🧘']],'You can do an armbar from the mount or from the guard.']];
+  const [,q,c,o,yes]=pick(Q.filter(x=>x[0]<=lv));
+  return{show:esc(q),say:q,body:'',ans:shuffle(o).map(([v,e])=>({v,h:em(e,v),e:1})),c,yes,why:v=>`Not ${v}. ${yes}`,hint:'Think about what you do at jiu-jitsu class.'}},
+bjjpts(lv){
+  const M=[['takedown',2,'double'],['sweep',2,''],['knee on belly',2,'kob'],['passing the guard',3,''],['the mount',4,'mount'],['back control',4,'back']];
+  const [n,p,img]=pick(lv===1?M.filter(x=>x[2]):M);
+  return{show:`How many points for <b>${n}</b>?`,say:`How many points do you get for ${n}?`,body:img?bjjPic(img):'<span class="emo xl">🏅</span>',ans:[2,3,4].map(v=>({v,h:v})),c:p,yes:`${cap(n)} gives ${p} points. Takedown, sweep and knee on belly give 2. Passing the guard gives 3. Mount and back control give 4.`,why:v=>`Not ${v}. ${cap(n)} gives ${p} points.`,hint:'Remember the score board at the gym: 2, 3 or 4.'}},
+gymshape(lv){
+  const pool=lv===1?['star','tuck','handstand','splits']:lv===2?['star','tuck','pike','straddle','handstand','splits']:Object.keys(GYM);const k=pick(pool),o=mix(k,pool,lv===1?3:4);
+  return{show:`Tap the <b>${k}</b>`,say:`Which one is the ${k}?`,body:'',ans:o.map(v=>({v,h:gymPic(v),sh:1,fg:1})),c:k,yes:`The ${k}: ${GYM_D[k]}.`,why:v=>`That is the ${v}: ${GYM_D[v]}.`,hint:'Look at the arms and legs.'}},
+gymapp(lv){
+  if(lv===1||Math.random()<.5){const ks=Object.keys(APP),k=pick(ks),o=mix(k,ks,lv===1?3:4);
+    return{show:`Which one is <b>${APP_N[k]}</b>?`,say:`Which one is ${APP_N[k]}?`,body:'',ans:o.map(v=>({v,h:appPic(v),sh:1,fg:1})),c:k,cl:APP_N[k],yes:APP_D[k],why:v=>`That is ${APP_N[v]}. ${APP_D[v]}`,hint:'Look at the shape.'}}
+  const Q=[['What do you do first, before gymnastics?','warm up',[['warm up','🏃'],['eat sweets','🍭'],['go to sleep','😴']],'We always warm up first so our body is ready.'],
+   ['How do you land after a jump?','knees bent',[['knees bent','🦵'],['on your head','🙃'],['on one hand','✋']],'Land on your feet with your knees bent, then stand tall.'],
+   ['What do you do at the end of your routine?','arms up',[['arms up','🙌'],['run away','🏃'],['sit down','🪑']],'Arms up high to say “I finished!” to the judges.'],
+   ['What do gymnasts do with their toes?','point them',[['point them','🩰'],['wiggle them','🦶'],['hide them','🙈']],'Gymnasts point their toes to make beautiful lines.'],
+   ['Where do you bounce before the vault?','springboard',[['springboard','🟦'],['beam','🪵'],['chair','🪑']],'You run and bounce on the springboard, then jump over the vault.']];
+  const [q,c,o,yes]=pick(Q);return{show:esc(q),say:q,body:'',ans:shuffle(o).map(([v,e])=>({v,h:em(e,v),e:1})),c,yes,why:v=>`Not ${v}. ${yes}`,hint:'Think about your gymnastics class.'}}
+});
+
+/* ---- Happy Birthday drum play-along (microphone or tap) ---- */
+const HB=[[['Hap',.75],['py',.25],['birth',1],['day',1],['to',1],['you',2]],[['Hap',.75],['py',.25],['birth',1],['day',1],['to',1],['you',2]],[['Hap',.75],['py',.25],['birth',1],['day',1],['dear',1],['Lo',1],['la',2]],[['Hap',.75],['py',.25],['birth',1],['day',1],['to',1],['you',2]]];
+const HB_N=[[67,67,69,67,72,71],[67,67,69,67,74,72],[67,67,79,76,72,71,69],[77,77,76,72,74,72]];
+const HB_LV={1:{lines:1,bpm:52},2:{lines:2,bpm:56},3:{lines:4,bpm:62}};
+let D={lv:1,mode:'tap',run:false,hits:[],exp:[],t0:0,mic:null,raf:0};
+const hbLines=lv=>HB.slice(0,HB_LV[lv].lines);
+const openDrum=lv=>{curS='drums';S.hbd=S.hbd||{};if(!lv){lv=1;while(lv<3&&(S.hbd[lv]||0)>=2)lv++}D.lv=lv;D.run=false;
+  const L=hbLines(lv);let k=0;$('#hbtrack').innerHTML=L.map(line=>`<div class="hbl">${line.map(([s])=>`<span class="sy" data-k="${k++}">${s}</span>`).join('')}</div>`).join('');
+  $('#hbchips').innerHTML=[1,2,3].map(i=>`<button class="chip${(S.hbd[i]||0)>=2?' d':''}${i===lv?' cur':''}" data-hb="${i}" aria-label="Level ${i}">${i}</button>`).join('');
+  $('#hbmode').textContent=D.mode==='mic'?'🎤 Microphone: on':'👆 Tap mode';$('#hbres').innerHTML='';
+  $('#hbbub').innerHTML='Play <b>Happy Birthday</b> on your drum! Hit once on every word.';show('drum');
+  say(`Drums! Let's play Happy Birthday. First tap listen. Then tap play, and hit the drum once on every word, when Lola jumps on it.`)};
+const hbSched=lv=>{const b=60/HB_LV[lv].bpm;let t=0,o=[];hbLines(lv).forEach((line,li)=>line.forEach(([s,d],i)=>{o.push({s,t,n:HB_N[li][i],d:d*b});t+=d*b}));return o};
+const tone2=(m,t,d,v=.16)=>{const f=440*Math.pow(2,(m-69)/12),o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.2,d*.9));o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.1)};
+const hbMark=(E,t0)=>{const els=[...document.querySelectorAll('#hbtrack .sy')];E.forEach((e,i)=>setTimeout(()=>{els.forEach(x=>x.classList.remove('now'));if(els[i]){els[i].classList.add('now');els[i].scrollIntoView({block:'nearest',inline:'center'})}},(t0-ac.currentTime+e.t)*1000));setTimeout(()=>els.forEach(x=>x.classList.remove('now')),(t0-ac.currentTime+E[E.length-1].t+E[E.length-1].d)*1000)};
+const hbListen=()=>{if(D.run)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){return}
+  document.querySelectorAll('#hbtrack .sy').forEach(x=>x.className='sy');const E=hbSched(D.lv),t0=ac.currentTime+.3;E.forEach(e=>{tone2(e.n,t0+e.t,e.d);hit(t0+e.t,.5)});hbMark(E,t0);$('#hbbub').textContent='Listen: one drum hit on every word.'};
+const micStart=async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+  const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);D.mic={st,an,buf:new Float32Array(an.fftSize),floor:.01,last:0,was:false};return true}catch(e){return false}};
+const micLoop=()=>{const M=D.mic;if(!M||!D.run)return;M.an.getFloatTimeDomainData(M.buf);let s=0;for(const v of M.buf)s+=v*v;const r=Math.sqrt(s/M.buf.length),now=ac.currentTime,thr=Math.max(.035,M.floor*4);
+  if(r>thr&&!M.was&&now-M.last>.13){M.last=now;M.was=true;hbHit(now-.02)}else if(r<thr*.6){M.was=false;M.floor=M.floor*.95+r*.05}D.raf=requestAnimationFrame(micLoop)};
+const hbHit=t=>{if(!D.run||t-D.t0<-.4)return;D.hits.push(t-D.t0);const dr=$('#hbdrum');dr.classList.remove('bang');void dr.offsetWidth;dr.classList.add('bang')};
+const hbPlay=async()=>{if(D.run)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume()}catch(e){return}
+  if(D.mode==='mic'&&!D.mic){const ok=await micStart();if(!ok){D.mode='tap';$('#hbmode').textContent='👆 Tap mode';say('The microphone is not working here. Tap the big drum on the screen instead.')}}
+  if(hasTTS)try{speechSynthesis.cancel()}catch(e){}voStop();
+  document.querySelectorAll('#hbtrack .sy').forEach(x=>x.className='sy');$('#hbres').innerHTML='';
+  const E=hbSched(D.lv),b=60/HB_LV[D.lv].bpm,ci=ac.currentTime+.3;for(let i=0;i<3;i++)tone2(84,ci+i*b,.12,.25);
+  D.exp=E;D.hits=[];D.t0=ci+3*b-E[0].t+(E[0].t?0:0);D.t0=ci+3*b;
+  if(D.mode==='tap')E.forEach(e=>tone2(e.n,D.t0+e.t,e.d,.09));
+  hbMark(E,D.t0);$('#hbbub').textContent='Get ready… 1, 2, 3… Play!';
+  setTimeout(()=>{D.run=true;if(D.mode==='mic')micLoop()},(ci-ac.currentTime+2*b)*1000);
+  const end=D.t0+E[E.length-1].t+E[E.length-1].d+.3;setTimeout(hbScore,(end-ac.currentTime)*1000)};
+const hbScore=()=>{D.run=false;cancelAnimationFrame(D.raf);const E=D.exp,H=D.hits.slice(),used=new Set();const els=[...document.querySelectorAll('#hbtrack .sy')];let good=0,okc=0,first=null;
+  E.forEach((e,i)=>{let bi=-1,bd=9;H.forEach((h,j)=>{if(used.has(j))return;const d=h-e.t;if(Math.abs(d)<Math.abs(bd)){bd=d;bi=j}});
+    let st;if(bi>=0&&Math.abs(bd)<=.2){st='g';good++;used.add(bi)}else if(bi>=0&&Math.abs(bd)<=.36){st=bd<0?'e':'l';okc++;used.add(bi)}else st='m';
+    els[i]&&els[i].classList.add(st);if(st!=='g'&&!first)first={st,s:e.s}});
+  const extra=H.length-used.size,score=(good+okc*.5)/E.length,stars=score>=.85&&extra<=2?3:score>=.6?2:1;
+  let m=`You hit ${good+okc} of ${E.length} words`+(okc?` (${okc} a little early or late)`:'')+'.';
+  if(first)m+=' '+(first.st==='e'?`On “${first.s}” you were a little early. Wait until Lola lands on the word.`:first.st==='l'?`On “${first.s}” you were a little late. Hit right when Lola lands.`:`You missed “${first.s}”. Hit the drum once on every word.`);
+  if(extra>2)m+=` You played ${extra} extra hits. Only hit on the words.`;
+  if(!H.length)m=D.mode==='mic'?'I could not hear the drum. Hit it harder, or use tap mode.':'Tap the big drum when Lola lands on each word.';
+  const win=stars>=2&&H.length>0;rec('hbd',win);
+  if(win){S.hbd[D.lv]=(S.hbd[D.lv]||0)+1;S.stars+=stars;prog('hbd').stars+=stars;save();yay();confetti();const o=$('#owlD');o.classList.remove('hop');void o.offsetWidth;o.classList.add('hop');setTimeout(()=>window.KidReward&&KidReward.done(),1800)}else boo();
+  $('#hbres').innerHTML=`<div class="hbst">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div class="hbkey"><span class="g">on time</span><span class="e">early</span><span class="l">late</span><span class="m">missed</span></div>`;
+  $('#hbbub').textContent=(win?'Brilliant drumming! ':'Good try! ')+m;say((win?'Brilliant drumming! ':'Good try! ')+m);
+  $('#hbchips').querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('d',(S.hbd[i+1]||0)>=2))};
+$('#hbdrum').addEventListener('pointerdown',e=>{e.preventDefault();try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();hit(ac.currentTime,.8)}catch(_){}if(D.mode==='tap')hbHit(ac.currentTime)});
 
 /* ================= Arabic audio ================= */
 const AR=window.AR_AUDIO||{};let arAu=null,arTok=0,arVoice=null;
@@ -819,9 +1002,9 @@ const next=()=>{
   setBar();
   $('#bub').innerHTML=q.show;$('#stage').innerHTML=q.body;$('#stage').style.display=q.body?'':'none';
   const A=q.ans.map(a=>typeof a==='object'?a:{v:a,h:a});
-  $('#ans').innerHTML=A.map(a=>`<button class="ab${a.sh?' sh':''}${a.w?' word':''}${a.e?' em':''}${a.lt?' lt':''}${a.ar?' arb':''}" data-val="${esc(a.v)}" aria-label="${esc(a.v)}">${a.h}</button>`).join('');
+  $('#ans').innerHTML=A.map(a=>`<button class="ab${a.sh?' sh':''}${a.w?' word':''}${a.e?' em':''}${a.lt?' lt':''}${a.ar?' arb':''}${a.fg?' fg':''}${a.nt?' ntb':''}" data-val="${esc(a.v)}" aria-label="${esc(a.v)}">${a.h}</button>`).join('');
   $('#ans').style.display=q.take?'none':'';
-  say(cur.qi===0?`${GM(cur.id).name}! ${q.say}`:q.say);if(q.ar)playAr(q.ar);
+  say(cur.qi===0?`${GM(cur.id).name}! ${q.say}`:q.say);if(q.ar)playAr(q.ar);if(q.play)afterSpeech(()=>playPat(q.play));
 };
 const tookAll=()=>{const q=cur.q;q.took=1;const st=$('#stage');st.querySelectorAll('.it.tk').forEach(b=>{b.classList.remove('tk');if(b.classList.contains('x'))b.disabled=true});
   if(q.show2)$('#bub').innerHTML=q.show2;$('#ans').style.display='';yay();say(q.say2)};
@@ -945,8 +1128,9 @@ const openWrite=n=>openTrace('num',n);
 document.addEventListener('click',e=>{
   voLoad();const t=e.target.closest('button');if(!t)return;
   if(t.dataset.subj){tone(700,.08);return openSubj(t.dataset.subj)}
-  if(t.dataset.go){if(t.dataset.lock){boo();t.classList.remove('wob');void t.offsetWidth;t.classList.add('wob');say('This one opens next week. Finish this week first!');return}tone(700,.08);const g=t.dataset.go;return g==='write'?openWrite():g==='writeen'?openTrace('en'):g==='writear'?openTrace('ar'):g==='robot'?openCode():g==='flag'?openFlag():start(g,+t.dataset.lv||0)}
+  if(t.dataset.go){if(t.dataset.lock){boo();t.classList.remove('wob');void t.offsetWidth;t.classList.add('wob');say('This one opens next week. Finish this week first!');return}tone(700,.08);const g=t.dataset.go;return g==='write'?openWrite():g==='writeen'?openTrace('en'):g==='writear'?openTrace('ar'):g==='robot'?openCode():g==='hbd'?openDrum(+t.dataset.lv||0):g==='flag'?openFlag():start(g,+t.dataset.lv||0)}
   if(t.dataset.cz!==undefined)return openCode(+t.dataset.cz);
+  if(t.dataset.hb)return openDrum(+t.dataset.hb);
   if(t.dataset.mv){if(C.run)return;if(C.prog.length>=12){say('That is a long plan! Tap go.');return}C.prog.push(t.dataset.mv);tone(600+C.prog.length*20,.06);renderProg();return}
   if(t.dataset.pc!==undefined){if(C.run)return;C.prog.splice(+t.dataset.pc,1);tone(300,.08);renderProg();return}
   if(t.dataset.sw){F.col=t.dataset.sw;document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('sel',b===t));say(t.dataset.swn);return}
@@ -961,10 +1145,11 @@ document.addEventListener('click',e=>{
   switch(t.id){
     case 'homeSay':case 'owlHome':say(`Hello ${S.name||'Isabella'}! I am Lola! Pick a subject. Maths, phonics, English, science, Arabic, art or coding!`);break;
     case 'fbGo':next();break;
-    case 'again':say(cur.q.take&&cur.q.took?cur.q.say2:(cur.q.sayAgain||cur.q.say));if(cur.q.ar)playAr(cur.q.ar);break;
+    case 'again':say(cur.q.take&&cur.q.took?cur.q.say2:(cur.q.sayAgain||cur.q.say));if(cur.q.ar)playAr(cur.q.ar);if(cur.q.play)afterSpeech(()=>playPat(cur.q.play));break;
     case 'dHome':fbHide();clearTimeout(timer);openSubj(curS);break;
     case 'toHome2':if(W.k!=='num'||true){arStop();voStop();if(hasTTS)speechSynthesis.cancel();openSubj(curS);break}
     case 'dHome2':case 'toHome':case 'sHome':case 'cHome':case 'fHome':fbHide();clearTimeout(timer);arStop();voStop();if(hasTTS)speechSynthesis.cancel();renderHome();show('home');break;
+    case 'hbHome':D.run=false;openSubj('drums');break;case 'hbSay':say($('#hbbub').textContent);break;case 'hbListen':hbListen();break;case 'hbPlay':hbPlay();break;case 'hbmode':D.mode=D.mode==='mic'?'tap':'mic';t.textContent=D.mode==='mic'?'🎤 Microphone: on':'👆 Tap mode';say(D.mode==='mic'?'Microphone on. Play your real drum!':'Tap mode. Tap the big drum on the screen.');break;
     case 'cSay':cSay();break;case 'cRun':runCode();break;case 'cNext':openCode(Math.min(C.i+1,PZ.length-1));break;case 'cClr':if(!C.run){C.prog=[];renderProg()}break;
     case 'fSay':say($('#fbub').textContent);break;case 'fClr':openFlag();break;case 'fChk':flagCheck();break;
     case 'dAgain':start(cur.id);break;
@@ -972,7 +1157,7 @@ document.addEventListener('click',e=>{
     case 'wclear':if(!W.done){W.strokes=[];trInk()}else openTrace(W.k,W.i);break;
     case 'wnext':openTrace(W.k,(W.i+1)%TR[W.k].list.length);break;
     case 'voice':S.voice=!S.voice;save();renderHome();break;
-    case 'reset':if(t.dataset.sure){S.stars=0;S.t={};S.w={};S.we={};S.wa={};S.flagw=0;S.code={};S.log={};save();delete t.dataset.sure;t.textContent='Apagar progresso';renderHome()}else{t.dataset.sure=1;t.textContent='Toque de novo para apagar'}break;
+    case 'reset':if(t.dataset.sure){S.hbd={};S.glog={};S.stars=0;S.t={};S.w={};S.we={};S.wa={};S.flagw=0;S.code={};S.log={};save();delete t.dataset.sure;t.textContent='Apagar progresso';renderHome()}else{t.dataset.sure=1;t.textContent='Toque de novo para apagar'}break;
   }
 });
 $('#nm').addEventListener('input',e=>{S.name=e.target.value.trim().slice(0,20)||'Isabella';save();$('#hello').textContent=`Hello, ${S.name}!`});
