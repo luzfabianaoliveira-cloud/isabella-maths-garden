@@ -1020,7 +1020,7 @@ const answer=(btn,val)=>{
     lock=true;btn.classList.add('ok');yay();cheer();confetti();
     if(!cur.res[cur.qi])cur.res[cur.qi]=cur.tries?'no':'ok';
     const p=pick(PRAISE).replace('NAME',S.name||'Isabella');$('#bub').textContent=p;
-    rec(cur.id,true);fb(true,p,q.yes||'',true);say(p+' '+(q.yesSay??q.yes??''));if(q.arYes)playAr(q.arYes);if(q.arTts)playAr(q.arTts);cur.qi++;setBar();
+    rec(cur.id,true);fb(true,p,q.yes||'',true);say(p);cur.qi++;setBar();
   }else{
     rec(cur.id,false);boo();btn.classList.add('no');cur.tries++;cur.miss++;cur.res[cur.qi]='no';
     const why=q.why?q.why(val):'',whyS=q.whySay?q.whySay(val):why;
@@ -1029,8 +1029,8 @@ const answer=(btn,val)=>{
       const t=q.build?'Here is the sentence.':`The answer is ${q.cl??q.c}.`;if(q.reveal)q.reveal();$('#bub').textContent=t;
       let cnt='';const its=[...$('#stage').querySelectorAll('.it')].filter(x=>!x.classList.contains('x')&&!x.classList.contains('gone'));
       if(!q.build&&/^\d+$/.test(String(q.c))&&+q.c>0&&its.length===+q.c){its.forEach(x=>{x.classList.remove('on');delete x.dataset.c});its.forEach((x,i)=>setTimeout(()=>{x.dataset.c=i+1;x.classList.add('on')},500+i*520));cnt=` Let's count together: ${its.map((_,i)=>i+1).join(', ')}. There are ${q.c}.`}
-      fb(false,t,(cnt||why)+' '+(q.yes||''),true);say(whyS+' '+(q.build?q.c:t)+cnt+' '+(q.yesSay??q.yes??''));if(q.arYes)playAr(q.arYes);cur.qi++;setBar();
-    }else{const a=pick(AGAIN);fb(false,a,why+' '+q.hint,false);say(a+' '+whyS+' '+q.hint)}
+      fb(false,t,(cnt||why)+' '+(q.yes||''),true);say(q.build?t+' '+q.c:t);cur.qi++;setBar();
+    }else{const a=pick(AGAIN);fb(false,a,why+' '+q.hint,false);say(a+' '+whyS)}
   }
 };
 const STAR='<svg viewBox="0 0 40 40"><use href="#star"/></svg>';
@@ -1228,7 +1228,7 @@ let lastAct=0;['pointerdown','keydown','touchstart'].forEach(e=>addEventListener
 let n=0;setInterval(()=>{roll();if(document.visibilityState==='visible'&&Date.now()-lastAct<90000&&!choosing){T.sec++;if(++n%10===0)save();if(T.sec%60===0||T.sec===GOAL)paint();if(T.sec>=GOAL&&!T.prize){save();showChoice()}}},1000);
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')save()});
 /* activity finished */
-window.KidReward={done(){const slot=[...document.querySelectorAll('.kr-slot')].find(x=>x.offsetParent!==null);if(slot){slot.innerHTML=`💖 ${PROUD_EN}<small>${PROUD_PT}</small>`;slot.classList.remove('kr-in');void slot.offsetWidth;slot.classList.add('kr-in')}else{const b=document.createElement('div');b.className='kr-ban';b.textContent='💖 '+PROUD_EN;document.body.appendChild(b);setTimeout(()=>b.remove(),3500)}talk(PROUD_EN,C.doneDelay||900)},state:()=>T};
+window.KidReward={done(){const slot=[...document.querySelectorAll('.kr-slot')].find(x=>x.offsetParent!==null);if(slot){slot.innerHTML=`💖 ${PROUD_EN}<small>${PROUD_PT}</small>`;slot.classList.remove('kr-in');void slot.offsetWidth;slot.classList.add('kr-in')}else{const b=document.createElement('div');b.className='kr-ban';b.textContent='💖 '+PROUD_EN;document.body.appendChild(b);setTimeout(()=>b.remove(),3500)}{const k='kr-proud-'+new Date().toDateString();if(!localStorage.getItem(k)){localStorage.setItem(k,1);talk(PROUD_EN,C.doneDelay||900)}}},state:()=>T};
 const init=()=>{document.body.appendChild(pill);paint();if(T.sec>=GOAL&&!T.prize)showChoice()};
 document.readyState==='loading'?addEventListener('DOMContentLoaded',init):init();
 })();
