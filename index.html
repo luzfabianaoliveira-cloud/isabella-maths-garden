@@ -244,6 +244,28 @@ details.par[open]{box-shadow:var(--e2)}
 #hbdrum{width:min(60vw,240px);height:min(60vw,240px);border-radius:50%;font-size:min(30vw,120px);background:radial-gradient(circle at 40% 35%,#fff,#ffd1e6);box-shadow:0 10px 0 #db2777,0 20px 30px -14px #db2777;touch-action:none;font-family:var(--emo)}
 #hbdrum.bang{animation:pop .2s}
 
+/* unslop pass (heydamir/unslop, CC BY 4.0, Damir Sokolovsky): quiet chrome, solid subject colours, plain parent dashboard */
+.subj{background:color-mix(in srgb,var(--c1) 86%,#000);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.subj::after{display:none}
+.stx{min-width:0;flex:1}
+.stx b{font-size:clamp(17px,2.4vw,21px);overflow-wrap:anywhere}
+.sbar{width:100%;margin-top:8px}
+.sst{position:static;display:block;background:none;padding:0;margin-top:4px;font-size:13px;font-weight:700;opacity:.92}
+.par summary{font-weight:600;color:var(--ink)}
+#pstats{font-variant-numeric:tabular-nums}
+.kpis div{background:var(--card);border:1px solid light-dark(rgba(58,24,56,.1),rgba(255,255,255,.1));text-align:left;padding:12px 16px}
+.kpis b{font-size:28px;font-weight:600}
+.okc{color:#15803d;font-weight:600}.noc{color:#c2410c;font-weight:600}
+.stt th{font-weight:600;border-bottom:1px solid light-dark(rgba(58,24,56,.12),rgba(255,255,255,.12))}
+.stt td{border-bottom:1px solid light-dark(rgba(58,24,56,.06),rgba(255,255,255,.08))}
+.stt .num{text-align:right}
+.sdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.leg{margin:4px 0 8px;font-size:14px;color:var(--soft)}
+.insh{font-size:18px;font-weight:600;margin:20px 0 8px}
+.insl b{font-weight:600}
+.days div{gap:16px}
+#vstat{font-weight:500;color:var(--soft);font-size:14px}
+
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="apple" viewBox="0 0 40 40"><path d="M20 12c-4-4-15-3-15 9 0 9 7 16 11 16 2 0 3-1 4-1s2 1 4 1c4 0 11-7 11-16 0-12-11-13-15-9z" fill="#e8413a"/><path d="M12 18c0-3 2-5 4-5" stroke="#ff9d8f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M20 12c0-4 1-7 3-8" stroke="#7a4a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22 8c3-4 9-4 10-2-3 3-7 3-10 2z" fill="#3fbf5f"/></symbol>
@@ -282,7 +304,7 @@ details.par[open]{box-shadow:var(--e2)}
     <button class="round" id="homeSay" aria-label="Listen"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--coral)"/><path d="M16 8a5 5 0 010 8M18.5 5.5a8.5 8.5 0 010 13" stroke="var(--coral)" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
   </div>
   <div id="tiles"></div>
-  <details class="par" id="parent"><summary>📊 Para a mamãe e o papai: acertos, erros e tempo</summary>
+  <details class="par" id="parent"><summary>Para a mamãe e o papai: acertos, erros e tempo</summary>
     <div id="pstats"></div>
     <p style="margin:12px 0 0">Cada jogo tem 5 perguntas lidas em voz alta e mostra na hora se está certo ou errado, com a explicação. Cada matéria tem uma trilha de 4 semanas: cada jogo pede 3 rodadas boas (2 ou 3 estrelas) por nível para abrir o próximo passo. Meta diária: 30 minutos de uso ativo = prêmio de 2 dirhams ou passeio surpresa.</p>
     <p id="vstat" style="margin:8px 0 0;font-weight:700">Checking the voice…</p>
@@ -721,7 +743,7 @@ const renderHome=()=>{
   $('#hello').textContent=`Hello, ${S.name||'Isabella'}!`;$('#total').textContent=S.stars;$('#nm').value=S.name;
   $('#voice').textContent=S.voice?'Voz: ligada':'Voz: desligada';
   $('#tiles').innerHTML=SUBJ.map(s=>{const P=subjPos(s.id);
-    return `<button class="subj" data-subj="${s.id}" style="--c1:${s.col};--c2:${s.c2}"><span class="sic${s.ar?' arb':''}">${s.ic}</span><span class="stx"><b>${s.name}</b><small>${s.sub}</small><span class="sbar"><i style="width:${P.pct}%"></i></span></span><span class="sst">${P.i>=P.ss.length?'🏆 Done':'Week '+P.week}</span></button>`}).join('');
+    return `<button class="subj" data-subj="${s.id}" style="--c1:${s.col};--c2:${s.c2}"><span class="sic${s.ar?' arb':''}">${s.ic}</span><span class="stx"><b>${s.name}</b><small>${s.sub}</small><span class="sbar"><i style="width:${P.pct}%"></i></span><span class="sst">${P.i>=P.ss.length?'🏆 Done':'Week '+P.week+' of 4'}</span></span></button>`}).join('');
   renderStats();
 };
 const openSubj=id=>{curS=id;const s=SUBJ.find(x=>x.id===id),P=subjPos(id);
@@ -747,27 +769,27 @@ const insights=()=>{const G2=S.glog||{},days=Object.keys(G2).sort();if(!days.len
   const good=gs.filter(g=>acc(A[g])>=.85).sort((a,b)=>acc(A[b])-acc(A[a])).slice(0,4);
   const p=v=>Math.round(acc(v)*100)+'%';
   const li=(arr,f)=>arr.length?'<ul class="ins">'+arr.map(f).join('')+'</ul>':'';
-  let h='<h3 class="insh">🔎 Dificuldades e progresso</h3>';
+  let h='<h3 class="insh">Dificuldades e progresso</h3>';
   if(!gs.length)return h+'<p class="mut">Ainda há poucas respostas. Depois de 5 respostas num jogo, aparece aqui onde ela tem dificuldade e onde melhorou.</p>';
-  h+=hard.length?'<p class="insl">😕 <b>Onde teve mais dificuldade</b></p>'+li(hard,g=>`<li>${nm(g)}: ${p(A[g])} de acerto (${A[g][1]} erros)</li>`):'<p class="insl">😊 <b>Nenhum jogo com muita dificuldade</b> (todos acima de 70%).</p>';
-  if(up.length)h+='<p class="insl">📈 <b>Onde melhorou</b> (últimos 7 dias × antes)</p>'+li(up,g=>`<li>${nm(g)}: de ${p(O[g])} para ${p(N[g])}</li>`);
-  if(good.length)h+='<p class="insl">⭐ <b>Pontos fortes</b></p>'+li(good,g=>`<li>${nm(g)}: ${p(A[g])}</li>`);
-  if(hard.length)h+='<p class="insl">💡 <b>Onde pode melhorar: sugestões</b></p>'+li(hard,g=>`<li>${nm(g)}: ${TIP[g]||'jogar mais umas rodadas com calma'}.</li>`);
+  h+=hard.length?'<p class="insl"><b>Onde teve mais dificuldade</b></p>'+li(hard,g=>`<li>${nm(g)}: ${p(A[g])} de acerto (${A[g][1]} erros)</li>`):'<p class="insl"><b>Nenhum jogo com muita dificuldade</b> (todos acima de 70%)</p>';
+  if(up.length)h+='<p class="insl"><b>Onde melhorou</b> (últimos 7 dias × antes)</p>'+li(up,g=>`<li>${nm(g)}: de ${p(O[g])} para ${p(N[g])}</li>`);
+  if(good.length)h+='<p class="insl"><b>Pontos fortes</b></p>'+li(good,g=>`<li>${nm(g)}: ${p(A[g])}</li>`);
+  if(hard.length)h+='<p class="insl"><b>Onde pode melhorar: sugestões</b></p>'+li(hard,g=>`<li>${nm(g)}: ${TIP[g]||'jogar mais umas rodadas com calma'}.</li>`);
   return h};
 const renderStats=()=>{const L=S.log||{},t=today(),days=Object.keys(L).sort();
   const w=new Date();w.setDate(w.getDate()-6);const ws=w.getFullYear()+'-'+String(w.getMonth()+1).padStart(2,'0')+'-'+String(w.getDate()).padStart(2,'0');
   const sum=f=>{const r={};for(const d of days)if(f(d))for(const [k,v] of Object.entries(L[d])){r[k]=r[k]||[0,0];r[k][0]+=v[0];r[k][1]+=v[1]}return r};
   const T=sum(d=>d===t),W=sum(d=>d>=ws),A=sum(()=>true);
   const tot=o=>Object.values(o).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0]);
-  const cell=r=>r?`<span class="okc">✅ ${r[0]}</span> <span class="noc">❌ ${r[1]}</span>`:'<span class="mut">–</span>';
+  const cell=r=>r?`<span class="okc">${r[0]}</span><span class="mut"> / </span><span class="noc">${r[1]}</span>`:'<span class="mut">–</span>';
   const pct=r=>r&&(r[0]+r[1])?Math.round(r[0]/(r[0]+r[1])*100)+'%':'–';
   let rw={};try{rw=JSON.parse(localStorage.getItem('isabella-reward')||'{}')||{}}catch(e){}
-  const min=rw.day===t?Math.min(30,Math.floor((rw.sec||0)/60)):0,prize=rw.day===t&&rw.prize?(rw.prize==='money'?'💰 2 dirhams':'🎁 passeio surpresa'):'';
+  const min=rw.day===t?Math.min(30,Math.floor((rw.sec||0)/60)):0,prize=rw.day===t&&rw.prize?(rw.prize==='money'?'2 dirhams':'passeio surpresa'):'';
   const tt=tot(T),last=days.slice(-7).reverse();
   $('#pstats').innerHTML=`<div class="kpis"><div><b class="okc">${tt[0]}</b><span>acertos hoje</span></div><div><b class="noc">${tt[1]}</b><span>erros hoje</span></div><div><b>${min}/30</b><span>minutos hoje</span></div><div><b>${pct(tot(A))}</b><span>acertos no total</span></div></div>`+
   (prize?`<p class="prz">Prêmio de hoje: <b>${prize}</b> (entregar no fim do dia)</p>`:`<p class="prz mut">Prêmio: ${30-min} min para ganhar 2 dirhams ou passeio surpresa.</p>`)+
-  `<div class="tw"><table class="stt"><thead><tr><th>Matéria</th><th>Hoje</th><th>7 dias</th><th>Total</th><th>%</th></tr></thead><tbody>${SUBJ.map(s=>`<tr><td><span class="${s.ar?'arb sm':''}">${s.ic}</span> ${SUBJ_PT[s.id]}</td><td>${cell(T[s.id])}</td><td>${cell(W[s.id])}</td><td>${cell(A[s.id])}</td><td><b>${pct(A[s.id])}</b></td></tr>`).join('')}</tbody></table></div>`+
-  (last.length?`<p style="margin:12px 0 4px;font-weight:800">Últimos dias</p><div class="days">${last.map(d=>{const r=tot(L[d]);return `<div><span>${d.slice(8)}/${d.slice(5,7)}</span><span class="okc">✅ ${r[0]}</span><span class="noc">❌ ${r[1]}</span></div>`}).join('')}</div>`:'')+
+  `<p class="leg"><span class="okc">acertos</span> / <span class="noc">erros</span></p><div class="tw"><table class="stt"><thead><tr><th>Matéria</th><th>Hoje</th><th>7 dias</th><th>Total</th><th class="num">Acerto</th></tr></thead><tbody>${SUBJ.map(s=>`<tr><td><span class="sdot" style="background:${s.col}"></span>${SUBJ_PT[s.id]}</td><td>${cell(T[s.id])}</td><td>${cell(W[s.id])}</td><td>${cell(A[s.id])}</td><td class="num">${pct(A[s.id])}</td></tr>`).join('')}</tbody></table></div>`+
+  (last.length?`<h3 class="insh">Últimos dias</h3><div class="days">${last.map(d=>{const r=tot(L[d]);return `<div><span>${d.slice(8)}/${d.slice(5,7)}</span><span><span class="okc">${r[0]}</span><span class="mut"> / </span><span class="noc">${r[1]}</span></span></div>`}).join('')}</div>`:'')+
   insights()+`<p class="mut" style="margin-top:10px">Acerto = toque na resposta certa. Erro = toque numa resposta errada. Os dados ficam só neste aparelho.</p>`};
 
 /* ================= v6: Drums, Jiu-jitsu, Gymnastics ================= */
