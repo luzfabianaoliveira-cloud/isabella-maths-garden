@@ -1073,7 +1073,7 @@ const finish=()=>{
   save();const n=S.name||'Isabella';
   $('#dTitle').textContent=st===3?`Perfect, ${n}!`:st===2?`Well done, ${n}!`:`Good try, ${n}!`;
   $('#dStars').innerHTML=[1,2,3].map(i=>(i<=st?STAR:GREY).replace('<svg',`<svg style="animation-delay:${i*.3}s"`)).join('');
-  $('#dMsg').textContent=m;show('done');yay();confetti();setTimeout(()=>window.KidReward&&KidReward.done(),60);
+  $('#dMsg').textContent=m;const miniDone=(cur.id==='robot'||cur.id==='pattern')&&cur.lv===3&&(d[cur.lv]||0)>=ROUNDS;const miniBtn=$('#dMsg').parentElement.querySelector('[data-af=mini-game]');if(miniBtn)miniBtn.remove();if(miniDone){const b=document.createElement('button');b.className='af-cta';b.dataset.af='mini-game';b.textContent='🎮 Let’s create a mini-game!';$('#dMsg').insertAdjacentElement('afterend',b)}show('done');yay();confetti();setTimeout(()=>window.KidReward&&KidReward.done(),60);
   say(`${$('#dTitle').textContent} You got ${st} ${st===1?'star':'stars'}. ${m}`);
 };
 
@@ -1265,5 +1265,5 @@ const init=()=>{document.body.appendChild(pill);paint();if(T.sec>=GOAL&&!T.prize
 document.readyState==='loading'?addEventListener('DOMContentLoaded',init):init();
 })();
 </script>
-<script>window.AGE_FEATURES={age:5,name:'Isabella'};</script><script src="./age-features.js?v=guided-reading-en-pt-20261216" defer></script>
+<script>window.AGE_FEATURES={age:5,name:'Isabella'};</script><script src="./age-features.js?v=coding-mini-games-20261216" defer></script>
 </body></html>
