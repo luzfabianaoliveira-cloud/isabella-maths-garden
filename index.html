@@ -797,21 +797,6 @@ const renderStats=()=>{const L=S.log||{},t=today(),days=Object.keys(L).sort();
   (last.length?`<h3 class="insh">Últimos dias</h3><div class="days">${last.map(d=>{const r=tot(L[d]);return `<div><span>${d.slice(8)}/${d.slice(5,7)}</span><span><span class="okc">${r[0]}</span><span class="mut"> / </span><span class="noc">${r[1]}</span></span></div>`}).join('')}</div>`:'')+
   insights()+`<p class="mut" style="margin-top:10px">Acerto = toque na resposta certa. Erro = toque numa resposta errada. Os dados ficam só neste aparelho.</p>`};
 
-/* ================= v6: Drums, Jiu-jitsu, Gymnastics ================= */
-SUBJ.push({id:'drums',name:'Drums',sub:'Happy Birthday and rhythm',col:'#db2777',c2:'#f472b6',ic:'🥁'},
- {id:'bjj',name:'Jiu-jitsu',sub:'Positions, moves and points',col:'#1d4ed8',c2:'#60a5fa',ic:'🥋'},
- {id:'gym',name:'Gymnastics',sub:'Shapes and apparatus',col:'#c026d3',c2:'#e879f9',ic:'🤸'});
-Object.assign(SUBJ_PT,{drums:'Bateria',bjj:'Jiu-jitsu',gym:'Ginástica'});
-GAMES.push({id:'hbd',s:'drums',name:'Play Happy Birthday',sub:'Play along with Lola',ic:'🎂'},
- {id:'drumread',s:'drums',name:'Read the notes',sub:'ta, ti-ti, shh',ic:'🎵'},
- {id:'rhythm',s:'drums',name:'Listen and find',sub:'Which rhythm did you hear?',ic:'👂'},
- {id:'bjjpos',s:'bjj',name:'Positions',sub:'Mount, guard, back…',ic:'🥋'},
- {id:'bjjmove',s:'bjj',name:'My moves',sub:'Armbar, upa, double leg…',ic:'💪'},
- {id:'bjjpts',s:'bjj',name:'Points',sub:'The score board',ic:'🏅'},
- {id:'gymshape',s:'gym',name:'Body shapes',sub:'Tuck, pike, straddle…',ic:'🤸'},
- {id:'gymapp',s:'gym',name:'Apparatus and rules',sub:'Beam, bars, vault, floor',ic:'🏅'});
-Object.assign(TIP,{hbd:'bater palmas cantando Parabéns, uma palma em cada sílaba',drumread:'bater palmas falando “ta” e “ti-ti”',rhythm:'você bate um ritmo e ela repete',bjjpos:'mostrar as posições no tapete com um bichinho de pelúcia',bjjmove:'pedir para ela explicar cada golpe com as próprias palavras',bjjpts:'brincar de juiz: quantos pontos vale?',gymshape:'fazer as formas (grupada, carpada, afastada) no tapete',gymapp:'ver vídeos curtos de ginástica e nomear os aparelhos'});
-
 /* ---- stick figures (illustrations, no photos) ---- */
 const fig=(p,col,w=7)=>`<g fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p.l.map(l=>`<polyline points="${l.map(q=>q.join(',')).join(' ')}"/>`).join('')}</g><circle cx="${p.h[0]}" cy="${p.h[1]}" r="8" fill="${col}"/>`;
 const scene=(parts,floor=true)=>`<svg class="figsv" viewBox="0 0 100 100">${floor?'<path d="M2 97H98" stroke="#d9b98f" stroke-width="4" stroke-linecap="round"/>':''}${parts}</svg>`;
